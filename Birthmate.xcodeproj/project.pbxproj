@@ -64,6 +64,7 @@
 		BM0700001DESIGN00012 /* BirthmateReveal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00013 /* BirthmateReveal.swift */; };
 		BM0700001DESIGN00014 /* BirthmateHeroTransition.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00015 /* BirthmateHeroTransition.swift */; };
 		BM0700001SHARED00001 /* BirthmatesHeaderDisclosure.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001SHARED00002 /* BirthmatesHeaderDisclosure.swift */; };
+		BM0700001UTIL00001 /* BirthmateDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001UTIL00002 /* BirthmateDeepLink.swift */; };
 		DBF04EC1B9088C0186155F77 /* CommunityMember.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70146C39311A6A8BDEF3B473 /* CommunityMember.swift */; };
 		DC21BA159B7703C60D322F76 /* SupabaseCommunityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857D5093DED1ED012E57B72F /* SupabaseCommunityService.swift */; };
 		E05002C52BDD296F508494A9 /* SupabaseSocialService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C725094E3D7D0A0F770296F /* SupabaseSocialService.swift */; };
@@ -129,6 +130,7 @@
 		717668A48EE6A60FBE0F317E /* BirthmateWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BirthmateWidget.entitlements; sourceTree = "<group>"; };
 		71EC05626BA89D58ED0E7FC5 /* DateFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatting.swift; sourceTree = "<group>"; };
 		B2C3D4E5F678901234567890 /* ScreenshotLaunchConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotLaunchConfig.swift; sourceTree = "<group>"; };
+		BM0700001UTIL00002 /* BirthmateDeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateDeepLink.swift; sourceTree = "<group>"; };
 		F678901234567890123456E /* AppLaunchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchStore.swift; sourceTree = "<group>"; };
 		7B2FBEA508D09F2498D0157C /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
 		83B57C3E7215848A179DF02D /* AppTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTab.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 				8B7F4F2D97C3BFF6D80A2450 /* ActionFeedback.swift */,
 				4C3A87A88A3A2C6FB0D7D465 /* AppleSignInNonce.swift */,
 				71EC05626BA89D58ED0E7FC5 /* DateFormatting.swift */,
+				BM0700001UTIL00002 /* BirthmateDeepLink.swift */,
 				B2C3D4E5F678901234567890 /* ScreenshotLaunchConfig.swift */,
 				988966F1AC78B38FEB559DEA /* KeychainStore.swift */,
 				F678901234567890123456E /* AppLaunchStore.swift */,
@@ -575,6 +578,7 @@
 				4EDB07749C4A45EF1934909E /* CommunityView.swift in Sources */,
 				04A489B7CE87CB5780F220F3 /* CommunityViewModel.swift in Sources */,
 				654154FD84496FD17FB4B2A4 /* DateFormatting.swift in Sources */,
+				BM0700001UTIL00001 /* BirthmateDeepLink.swift in Sources */,
 				A1B2C3D4E5F6789012345678 /* ScreenshotLaunchConfig.swift in Sources */,
 				F678901234567890123456D /* AppLaunchStore.swift in Sources */,
 				34AC489E14CF12857AD23402 /* FeedStateViews.swift in Sources */,

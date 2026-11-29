@@ -117,6 +117,8 @@ struct ShareBirthmateCardLink: View {
 
     let item: OnThisDayItem
     let dateLabel: String
+    var birthMonth: Int?
+    var birthDay: Int?
     var style: Style = .compact
 
     @State private var portrait: UIImage?
@@ -150,7 +152,15 @@ struct ShareBirthmateCardLink: View {
                 shareLabel
             }
         } else {
-            ShareLink(item: WikiFormatting.shareText(for: item, dateLabel: dateLabel, isBirth: true)) {
+            ShareLink(
+                item: WikiFormatting.shareText(
+                    for: item,
+                    dateLabel: dateLabel,
+                    isBirth: true,
+                    month: birthMonth,
+                    day: birthDay
+                )
+            ) {
                 shareLabel
             }
         }

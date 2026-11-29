@@ -190,6 +190,7 @@ struct EventDetailView: View {
     var isDeath: Bool = false
     var heroNamespace: Namespace.ID?
     var heroReduceMotion: Bool = false
+    @EnvironmentObject private var birthdateStore: BirthdateStore
 
     var body: some View {
         ScrollView {
@@ -227,7 +228,15 @@ struct EventDetailView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                ShareLink(item: WikiFormatting.shareText(for: item, dateLabel: dateLabel, isBirth: false)) {
+                ShareLink(
+                    item: WikiFormatting.shareText(
+                        for: item,
+                        dateLabel: dateLabel,
+                        isBirth: false,
+                        month: birthdateStore.month,
+                        day: birthdateStore.day
+                    )
+                ) {
                     Label("Share this event", systemImage: "square.and.arrow.up")
                         .font(.subheadline.weight(.medium))
                 }

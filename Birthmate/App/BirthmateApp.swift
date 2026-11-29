@@ -15,7 +15,14 @@ struct BirthmateApp: App {
                 .environmentObject(profileStore)
                 .environmentObject(authStore)
                 .onOpenURL { url in
-                    authStore.handleInviteURL(url)
+                    switch BirthmateDeepLink.parse(url) {
+                    case .birthdate(let month, let day):
+                        birthdateStore.handleDeepLinkBirthdate(month: month, day: day)
+                    case .friendInvite:
+                        authStore.handleInviteURL(url)
+                    case nil:
+                        break
+                    }
                 }
         }
     }

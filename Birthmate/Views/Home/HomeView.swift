@@ -317,7 +317,13 @@ struct PersonDetailView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    ShareBirthmateCardLink(item: item, dateLabel: dateLabel, style: .prominent)
+                    ShareBirthmateCardLink(
+                        item: item,
+                        dateLabel: dateLabel,
+                        birthMonth: birthdateStore.month,
+                        birthDay: birthdateStore.day,
+                        style: .prominent
+                    )
                         .buttonStyle(.borderedProminent)
                         .tint(BirthmateTheme.accent)
                         .controlSize(.large)

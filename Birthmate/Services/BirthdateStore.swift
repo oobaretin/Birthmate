@@ -7,6 +7,10 @@ final class BirthdateStore: ObservableObject {
     private let monthKey = "birthmate_month"
     private let dayKey = "birthmate_day"
 
+    /// Pre-onboarding date from `birthmate://day` (wheels only until user taps Discover).
+    @Published private(set) var stagedMonth: Int?
+    @Published private(set) var stagedDay: Int?
+
     var hasBirthdate: Bool { month != nil && day != nil }
 
     init() {
@@ -29,9 +33,26 @@ final class BirthdateStore: ObservableObject {
     func clear() {
         month = nil
         day = nil
+        stagedMonth = nil
+        stagedDay = nil
         UserDefaults.standard.removeObject(forKey: monthKey)
         UserDefaults.standard.removeObject(forKey: dayKey)
         WidgetDataStore.clearBirthdate()
+    }
+
+    func handleDeepLinkBirthdate(month: Int, day: Int) {
+        guard BirthmateDeepLink.isValid(month: month, day: day) else { return }
+        if hasBirthdate {
+            save(month: month, day: day)
+        } else {
+            stagedMonth = month
+            stagedDay = day
+        }
+    }
+
+    func stagedBirthdateForOnboarding() -> (month: Int, day: Int)? {
+        guard let stagedMonth, let stagedDay else { return nil }
+        return (stagedMonth, stagedDay)
     }
 
     private func load() {

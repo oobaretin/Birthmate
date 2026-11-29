@@ -29,6 +29,7 @@ Optional env vars: `SCREENSHOT_MONTH`, `SCREENSHOT_DAY`, `SCREENSHOT_LOAD_WAIT` 
 ```bash
 ./scripts/capture-app-store-screenshots.sh   # current Simulator screen
 ./scripts/verify-fresh-install.sh            # build + fresh install smoke test
+./scripts/test-deep-link.sh 7 29              # open birthmate://day?month=7&day=29
 ```
 
 Apple requires 6.7" and other sizes for App Store Connect — export at required dimensions before submit.

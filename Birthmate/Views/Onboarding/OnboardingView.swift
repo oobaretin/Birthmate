@@ -144,6 +144,10 @@ struct OnboardingView: View {
                 .birthmateStagedStep(OnboardingReveal.action, activeStep: revealStep, dimPastSteps: false)
             }
         }
+        .onChange(of: birthdateStore.stagedMonth) { _, _ in
+            applyInitialSelection()
+            previewModel.load(month: selectedMonth, day: selectedDay)
+        }
         .onAppear {
             applyInitialSelection()
             previewModel.load(month: selectedMonth, day: selectedDay)
@@ -176,6 +180,12 @@ struct OnboardingView: View {
     }
 
     private func applyInitialSelection() {
+        if let staged = birthdateStore.stagedBirthdateForOnboarding() {
+            selectedMonth = staged.month
+            selectedDay = staged.day
+            return
+        }
+
         if birthdateStore.hasBirthdate,
            let month = birthdateStore.month,
            let day = birthdateStore.day {

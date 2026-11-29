@@ -55,6 +55,27 @@ final class WikiFormattingTests: XCTestCase {
         XCTAssertTrue(text.contains("December 10"))
     }
 
+    func testShareTextAppendsBirthdateDeepLink() {
+        let item = OnThisDayItem(text: "Ada Lovelace", year: 1815, pages: nil)
+        let text = WikiFormatting.shareText(for: item, dateLabel: "July 29", isBirth: true, month: 7, day: 29)
+        XCTAssertTrue(text.contains("birthmate://day?month=7&day=29"))
+    }
+
+    func testDeepLinkParsesQueryBirthdate() throws {
+        let url = try XCTUnwrap(URL(string: "birthmate://day?month=7&day=29"))
+        XCTAssertEqual(BirthmateDeepLink.parse(url), .birthdate(month: 7, day: 29))
+    }
+
+    func testDeepLinkParsesPathBirthdate() throws {
+        let url = try XCTUnwrap(URL(string: "birthmate://day/12/10"))
+        XCTAssertEqual(BirthmateDeepLink.parse(url), .birthdate(month: 12, day: 10))
+    }
+
+    func testDeepLinkRejectsInvalidDay() throws {
+        let url = try XCTUnwrap(URL(string: "birthmate://day?month=2&day=30"))
+        XCTAssertNil(BirthmateDeepLink.parse(url))
+    }
+
     func testWikiImageURLUpgradesHTTPCommonsLink() {
         let raw = "http://commons.wikimedia.org/wiki/Special:FilePath/Macaulay%20Culkin%20-%20Home%20Alone%2035th.jpg"
         let resolved = WikiImageURL.resolved(raw)

@@ -39,8 +39,8 @@ Pick date → surprise birthmate → share card → friend installs → same dat
 | Step | Today | Target |
 |------|-------|--------|
 | Share outbound | ✅ Share card on detail | Keep optimizing card + CTA |
-| Inbound install | ❌ | Universal link / deep link with month+day |
-| Pre-filled onboarding | ❌ | `birthmate://` or `https://` link opens app on date |
+| Inbound install | ✅ v1 (scheme) | `birthmate://day?month=&day=` in share text; universal HTTPS later |
+| Pre-filled onboarding | ✅ v1 | New installs stage month/day on onboarding wheels |
 
 **Product priority after Developer signup:** inbound share loop before new tabs or Circle density work.
 

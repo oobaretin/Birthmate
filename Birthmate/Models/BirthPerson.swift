@@ -127,11 +127,23 @@ enum WikiFormatting {
 
     static func birthYear(for item: OnThisDayItem) -> Int? { eventYear(for: item) }
 
-    static func shareText(for item: OnThisDayItem, dateLabel: String, isBirth: Bool = false) -> String {
+    static func shareText(
+        for item: OnThisDayItem,
+        dateLabel: String,
+        isBirth: Bool = false,
+        month: Int? = nil,
+        day: Int? = nil
+    ) -> String {
+        var message: String
         if isBirth {
-            return "I share a birthday (\(dateLabel)) with \(item.displayName)! Discover yours with Birthmate."
+            message = "I share a birthday (\(dateLabel)) with \(item.displayName)! Discover yours with Birthmate."
+        } else {
+            message = "On \(dateLabel): \(eventText(from: item)) — via Birthmate"
         }
-        return "On \(dateLabel): \(eventText(from: item)) — via Birthmate"
+        if let month, let day, let url = BirthmateDeepLink.birthdateURL(month: month, day: day) {
+            message += "\n\n\(url.absoluteString)"
+        }
+        return message
     }
 }
 
