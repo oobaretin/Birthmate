@@ -8,6 +8,8 @@ struct TodayView: View {
     @StateObject private var viewModel = TodayViewModel()
     @State private var showNotificationPrompt = false
     @State private var navigationPath = NavigationPath()
+    @State private var personShuffleCue = 0
+    @State private var eventShuffleCue = 0
 
     private var formattedDate: String {
         guard let month = birthdateStore.month, let day = birthdateStore.day else { return "" }
@@ -164,7 +166,8 @@ struct TodayView: View {
             featuredSectionHeader(
                 title: "Featured Birthmate",
                 systemImage: "person.crop.circle.fill",
-                actionTitle: "Another"
+                actionTitle: "Another",
+                shuffleCue: personShuffleCue
             ) {
                 shuffleFeaturedPerson()
             }
@@ -187,7 +190,8 @@ struct TodayView: View {
             featuredSectionHeader(
                 title: "On This Day in History",
                 systemImage: "clock.fill",
-                actionTitle: "Another"
+                actionTitle: "Another",
+                shuffleCue: eventShuffleCue
             ) {
                 shuffleFeaturedEvent()
             }
@@ -212,6 +216,7 @@ struct TodayView: View {
         title: String,
         systemImage: String,
         actionTitle: String,
+        shuffleCue: Int,
         action: @escaping () -> Void
     ) -> some View {
         HStack(alignment: .center) {
@@ -221,8 +226,15 @@ struct TodayView: View {
 
             Spacer()
 
-            Button(actionTitle, action: action)
+            Button(action: action) {
+                HStack(spacing: 4) {
+                    Image(systemName: "arrow.triangle.2.circlepath")
+                        .font(.caption2.weight(.semibold))
+                        .birthmateSymbolShuffleCue(value: shuffleCue)
+                    Text(actionTitle)
+                }
                 .font(.caption.weight(.semibold))
+            }
                 .buttonStyle(.bordered)
                 .tint(BirthmateTheme.accent)
                 .controlSize(.small)
@@ -315,6 +327,7 @@ struct TodayView: View {
     private func shuffleFeaturedPerson() {
         let previousID = viewModel.featuredPerson?.id
         viewModel.showAnotherFeaturedPerson()
+        personShuffleCue += 1
         if viewModel.featuredPerson?.id == previousID {
             BirthmateHaptics.success()
         }
@@ -323,6 +336,7 @@ struct TodayView: View {
     private func shuffleFeaturedEvent() {
         let previousID = viewModel.featuredEvent?.id
         viewModel.showAnotherFeaturedEvent()
+        eventShuffleCue += 1
         if viewModel.featuredEvent?.id == previousID {
             BirthmateHaptics.success()
         }

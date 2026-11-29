@@ -22,7 +22,8 @@ struct BirthdayBanner: View {
             Image(systemName: isBirthdayToday ? "party.popper.fill" : "calendar")
                 .font(.title3)
                 .foregroundStyle(BirthmateTheme.accent)
-                .symbolEffect(.bounce, value: isBirthdayToday)
+                .birthmateSymbolReplace()
+                .birthmateSymbolBounce(value: isBirthdayToday)
 
             VStack(alignment: .leading, spacing: 3) {
                 if isBirthdayToday {

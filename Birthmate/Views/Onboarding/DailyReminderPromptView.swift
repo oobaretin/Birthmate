@@ -19,6 +19,8 @@ struct DailyReminderPromptView: View {
     let day: Int
     var onComplete: () -> Void
 
+    @State private var bellCue = false
+
     var body: some View {
         VStack(spacing: 24) {
             Spacer()
@@ -27,6 +29,7 @@ struct DailyReminderPromptView: View {
                 .font(.system(size: 52))
                 .foregroundStyle(BirthmateTheme.accent)
                 .symbolRenderingMode(.hierarchical)
+                .birthmateSymbolBounce(value: bellCue)
 
             VStack(spacing: 10) {
                 Text("Daily highlight?")
@@ -77,6 +80,7 @@ struct DailyReminderPromptView: View {
         }
         .padding(24)
         .background(BirthmateTheme.onboardingGradient.ignoresSafeArea())
+        .onAppear { bellCue = true }
     }
 }
 

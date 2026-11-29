@@ -148,9 +148,13 @@ struct HomeView: View {
                 Button {
                     randomPerson = viewModel.allItems.randomElement()
                 } label: {
-                    Label("Random Birthmate", systemImage: "dice.fill")
-                        .font(.subheadline.weight(.medium))
-                        .frame(maxWidth: .infinity)
+                    HStack(spacing: 6) {
+                        Image(systemName: "dice.fill")
+                            .birthmateSymbolBounce(value: randomPerson?.id ?? "")
+                        Text("Random Birthmate")
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
                 .tint(BirthmateTheme.accent)
@@ -287,10 +291,11 @@ struct PersonDetailView: View {
                         Button {
                             Task { await toggleFavorite() }
                         } label: {
-                            Label(
-                                profileStore.isFavorite(item) ? "Favorited" : "Favorite",
-                                systemImage: profileStore.isFavorite(item) ? "heart.fill" : "heart"
-                            )
+                            HStack(spacing: 6) {
+                                Image(systemName: profileStore.isFavorite(item) ? "heart.fill" : "heart")
+                                    .birthmateSymbolReplace()
+                                Text(profileStore.isFavorite(item) ? "Favorited" : "Favorite")
+                            }
                             .font(.subheadline.weight(.medium))
                         }
                         .tint(BirthmateTheme.accent)

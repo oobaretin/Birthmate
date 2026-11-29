@@ -20,7 +20,7 @@ Tracks the interaction polish pass. See [DESIGN_PATTERNS.md](DESIGN_PATTERNS.md)
 | 0 | Design tokens (`BirthmateSpacing`, `BirthmateMotion`, `BirthmateFeedback`) | ✅ Done |
 | 1 | Doherty + a11y baseline | ✅ Done |
 | 2 | Success feedback (favorite, shuffle, share) | ✅ Done |
-| 3 | Symbol transitions | Pending |
+| 3 | Symbol transitions | ✅ Done |
 | 4 | Onboarding staged reveal | Pending |
 | 5 | Hero → detail transition | Pending |
 | 6 | Birthmates header disclosure | Pending |
@@ -34,6 +34,9 @@ BirthmateMotion.quickSpring
 view.birthmateAnimation(BirthmateMotion.standardSpring, value: id)
 view.birthmateSuccessPulse(trigger: id)
 BirthmateHaptics.success()
+view.birthmateSymbolReplace()
+view.birthmateSymbolBounce(value: id)
+view.birthmateSymbolShuffleCue(value: shuffleCue)
 ```
 
 Respect **Reduce Motion** — use `BirthmateMotion.spring(_:reduceMotion:)` or view modifiers above.

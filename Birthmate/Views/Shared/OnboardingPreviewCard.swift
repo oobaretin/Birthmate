@@ -11,9 +11,13 @@ struct OnboardingPreviewCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Preview for \(dateLabel)", systemImage: "sparkles")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(BirthmateTheme.accent)
+            HStack(spacing: 6) {
+                Image(systemName: isLoading ? "hourglass" : "sparkles")
+                    .birthmateSymbolReplace()
+                Text("Preview for \(dateLabel)")
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(BirthmateTheme.accent)
 
             if isLoading {
                 HStack(spacing: 12) {

@@ -91,6 +91,7 @@ struct WelcomeTipsView: View {
             Image(systemName: icon)
                 .font(.title3)
                 .foregroundStyle(BirthmateTheme.accent)
+                .birthmateSymbolReplace()
                 .frame(width: 36, height: 36)
                 .background(BirthmateTheme.accent.opacity(0.12))
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
