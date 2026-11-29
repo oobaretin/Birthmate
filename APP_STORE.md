@@ -57,7 +57,7 @@ Lead with identity, not chrome:
 4. **Action** — Share card preview
 5. **Trust** — Onboarding date picker with live preview
 
-Assets: `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/`
+Assets: `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/` (`02-onboarding` … `06-settings`). Default simulator: **BNW Dev**.
 
 ---
 

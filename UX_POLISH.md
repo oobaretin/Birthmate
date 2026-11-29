@@ -2,6 +2,8 @@
 
 Tracks the interaction polish pass. See [DESIGN_PATTERNS.md](DESIGN_PATTERNS.md) for product IA.
 
+**Status:** Steps **0–7 complete** (2026-11-29). App Store assets refreshed — see [AppStoreScreenshots/README.md](AppStoreScreenshots/README.md).
+
 ## Transition strategy (iOS 17+ ship target)
 
 | Flow | Approach |
@@ -24,7 +26,7 @@ Tracks the interaction polish pass. See [DESIGN_PATTERNS.md](DESIGN_PATTERNS.md)
 | 4 | Onboarding staged reveal | ✅ Done |
 | 5 | Hero → detail transition | ✅ Done |
 | 6 | Birthmates header disclosure | ✅ Done |
-| 7 | Docs + **fresh App Store screenshots** (02–06, incl. 04) | Pending |
+| 7 | Docs + **fresh App Store screenshots** (02–06, incl. 04) | ✅ Done |
 
 ## Token usage
 

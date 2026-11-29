@@ -2,7 +2,7 @@
 
 Use this to decide what to finish **before** vs **after** Apple Developer Program ($99/year).
 
-**Last reviewed:** 2026-08-04  
+**Last reviewed:** 2026-11-29  
 **Product roadmap:** [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md)  
 **Tests:** 11/11 passing (`WikiFormattingTests`)  
 **Supabase:** configured in local `Info.plist` (do not commit keys)  
@@ -32,7 +32,7 @@ These features work on Simulator and free Personal Team today.
 - [x] **Fresh-install test** — `./scripts/verify-fresh-install.sh` (PASS 2026-07-30)
 - [ ] **Network edge cases** — airplane mode, slow Wi‑Fi, pull-to-refresh recovery (manual in Simulator)
 - [x] **Multiple birth dates** — Settings → Change Birthday clears date and returns to onboarding (code verified)
-- [x] **Screenshots** — `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/` (02–08)
+- [x] **Screenshots** — `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/` **02–06** (refresh 2026-11-29, BNW Dev)
 - [x] **App icon 1024×1024** — `AppIcon.appiconset/AppIcon.png` (1024×1024; upscaled from 500px logo source)
 - [x] **Privacy policy** — draft in `docs/PRIVACY.md`; public URL: https://oobaretin.github.io/Birthmate/ (enable GitHub Pages → source: GitHub Actions)
 - [x] **Commit local changes** — committed; `Info.plist` Supabase keys kept local only
