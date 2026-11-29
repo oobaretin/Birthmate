@@ -1,0 +1,39 @@
+# Birthmate UX polish (steps 0–7)
+
+Tracks the interaction polish pass. See [DESIGN_PATTERNS.md](DESIGN_PATTERNS.md) for product IA.
+
+## Transition strategy (iOS 17+ ship target)
+
+| Flow | Approach |
+|------|----------|
+| Today hero → person detail | **`matchedGeometryEffect`** in a shared namespace (iOS 17) |
+| Same, when iOS 18+ only build slice | Optional `navigationTransition(.zoom)` behind `if #available(iOS 18, *)` |
+| Onboarding / symbols | `contentTransition(.symbolEffect)` (step 3) |
+| Sheets (reminder, welcome) | Keep system sheet; no hero morph |
+
+**Recommendation:** Ship on **iOS 17** with matched geometry; add zoom on 18+ later without raising deployment target.
+
+## Step status
+
+| Step | Focus | Status |
+|------|--------|--------|
+| 0 | Design tokens (`BirthmateSpacing`, `BirthmateMotion`, `BirthmateFeedback`) | ✅ Done |
+| 1 | Doherty + a11y baseline | Pending |
+| 2 | Success feedback (favorite, shuffle, share) | Pending |
+| 3 | Symbol transitions | Pending |
+| 4 | Onboarding staged reveal | Pending |
+| 5 | Hero → detail transition | Pending |
+| 6 | Birthmates header disclosure | Pending |
+| 7 | Docs + **fresh App Store screenshots** (02–06, incl. 04) | Pending |
+
+## Token usage
+
+```swift
+BirthmateSpacing.screen
+BirthmateMotion.quickSpring
+view.birthmateAnimation(BirthmateMotion.standardSpring, value: id)
+view.birthmateSuccessPulse(trigger: id)
+BirthmateHaptics.success()
+```
+
+Respect **Reduce Motion** — use `BirthmateMotion.spring(_:reduceMotion:)` or view modifiers above.

@@ -20,9 +20,10 @@ struct ActionFeedbackModifier: ViewModifier {
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
-            .animation(.easeInOut(duration: 0.25), value: message)
+            .birthmateAnimation(BirthmateMotion.quickSpring, value: message)
             .onChange(of: message) { _, newValue in
                 guard newValue != nil else { return }
+                BirthmateHaptics.lightImpact()
                 Task {
                     try? await Task.sleep(nanoseconds: 2_000_000_000)
                     await MainActor.run {

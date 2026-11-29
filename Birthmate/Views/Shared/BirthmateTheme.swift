@@ -1,13 +1,13 @@
 import SwiftUI
 
 enum BirthmateTheme {
-    /// Warm coral-rose accent aligned with the logo.
+    /// Warm coral-rose accent aligned with the logo. WCAG: use on white for large text; pair body copy with `.secondary`.
     static let accent = Color(red: 0.82, green: 0.32, blue: 0.42)
 
     static let cream = Color(red: 0.98, green: 0.96, blue: 0.93)
 
-    static let screenPadding: CGFloat = 20
-    static let cardPadding: CGFloat = 16
+    static let screenPadding = BirthmateSpacing.screen
+    static let cardPadding = BirthmateSpacing.card
     static let radiusButton: CGFloat = 14
     static let radiusCard: CGFloat = 16
     static let radiusHero: CGFloat = 20

@@ -167,8 +167,6 @@ struct TodayView: View {
             ) {
                 viewModel.showAnotherFeaturedPerson()
             }
-            .sensoryFeedback(.selection, trigger: viewModel.featuredPerson?.id)
-
             Button {
                 navigationPath.append(TodayPersonRoute(item: person))
             } label: {
@@ -176,6 +174,7 @@ struct TodayView: View {
             }
             .buttonStyle(.plain)
             .id(person.id)
+            .birthmateSuccessPulse(trigger: viewModel.featuredPerson?.id ?? "")
             .accessibilityLabel("Featured birthmate, \(person.displayName)")
             .accessibilityHint("Opens birthmate details")
         }
@@ -191,8 +190,6 @@ struct TodayView: View {
             ) {
                 viewModel.showAnotherFeaturedEvent()
             }
-            .sensoryFeedback(.selection, trigger: viewModel.featuredEvent?.id)
-
             Button {
                 navigationPath.append(TodayEventRoute(item: event))
             } label: {
@@ -200,6 +197,7 @@ struct TodayView: View {
             }
             .buttonStyle(.plain)
             .id(event.id)
+            .birthmateSuccessPulse(trigger: viewModel.featuredEvent?.id ?? "")
             .accessibilityLabel(
                 viewModel.isDeath(event)
                     ? "Featured death on this day, \(event.displayText)"

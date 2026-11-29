@@ -56,6 +56,9 @@
 		E678901234567890123456C /* OnboardingPreviewCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E678901234567890123456B /* OnboardingPreviewCard.swift */; };
 		F8A2B3C4D5E678901234ABCD /* AppLogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F6A5B4C3D291807060504 /* AppLogoView.swift */; };
 		CDDC97669FDDB2AB1524C57B /* BirthmateTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 949BA1ABEC8A573554162AB0 /* BirthmateTheme.swift */; };
+		BM0700001DESIGN00001 /* BirthmateSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00002 /* BirthmateSpacing.swift */; };
+		BM0700001DESIGN00003 /* BirthmateMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00004 /* BirthmateMotion.swift */; };
+		BM0700001DESIGN00005 /* BirthmateFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00006 /* BirthmateFeedback.swift */; };
 		DBF04EC1B9088C0186155F77 /* CommunityMember.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70146C39311A6A8BDEF3B473 /* CommunityMember.swift */; };
 		DC21BA159B7703C60D322F76 /* SupabaseCommunityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857D5093DED1ED012E57B72F /* SupabaseCommunityService.swift */; };
 		E05002C52BDD296F508494A9 /* SupabaseSocialService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C725094E3D7D0A0F770296F /* SupabaseSocialService.swift */; };
@@ -134,6 +137,9 @@
 		8B7F4F2D97C3BFF6D80A2450 /* ActionFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionFeedback.swift; sourceTree = "<group>"; };
 		8E33E92FF12929FD3A0CF536 /* SupabaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAuthService.swift; sourceTree = "<group>"; };
 		949BA1ABEC8A573554162AB0 /* BirthmateTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateTheme.swift; sourceTree = "<group>"; };
+		BM0700001DESIGN00002 /* BirthmateSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateSpacing.swift; sourceTree = "<group>"; };
+		BM0700001DESIGN00004 /* BirthmateMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateMotion.swift; sourceTree = "<group>"; };
+		BM0700001DESIGN00006 /* BirthmateFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateFeedback.swift; sourceTree = "<group>"; };
 		95CCA94D2EFB2A33089F71B4 /* OnThisDayModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnThisDayModels.swift; sourceTree = "<group>"; };
 		97DFF34CE3D550DEFDDED617 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
 		988966F1AC78B38FEB559DEA /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
@@ -181,6 +187,7 @@
 			children = (
 				DEC01496396EE666DCA1E5C9 /* Birthmate.entitlements */,
 				6935D4F1C4136D3197756A6E /* App */,
+				BM0700001DESIGN00007 /* Design */,
 				E041B8F065EAC210095D599E /* Models */,
 				D2783678B8A83FFA47A40ADA /* Resources */,
 				73C4C9F0CEB50F96FD5D440B /* Services */,
@@ -257,6 +264,16 @@
 				F678901234567890123456E /* AppLaunchStore.swift */,
 			);
 			path = Utilities;
+			sourceTree = "<group>";
+		};
+		BM0700001DESIGN00007 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				BM0700001DESIGN00006 /* BirthmateFeedback.swift */,
+				BM0700001DESIGN00004 /* BirthmateMotion.swift */,
+				BM0700001DESIGN00002 /* BirthmateSpacing.swift */,
+			);
+			path = Design;
 			sourceTree = "<group>";
 		};
 		6935D4F1C4136D3197756A6E /* App */ = {
@@ -530,6 +547,9 @@
 				9EEFA48F861A63386ABB99ED /* BirthmateApp.swift in Sources */,
 				01225ACB843FD9753EE738AE /* BirthmateSecrets.swift in Sources */,
 				CDDC97669FDDB2AB1524C57B /* BirthmateTheme.swift in Sources */,
+				BM0700001DESIGN00005 /* BirthmateFeedback.swift in Sources */,
+				BM0700001DESIGN00003 /* BirthmateMotion.swift in Sources */,
+				BM0700001DESIGN00001 /* BirthmateSpacing.swift in Sources */,
 				DBF04EC1B9088C0186155F77 /* CommunityMember.swift in Sources */,
 				14A77C7F858FB70ABF80FF14 /* CommunityService.swift in Sources */,
 				4EDB07749C4A45EF1934909E /* CommunityView.swift in Sources */,
