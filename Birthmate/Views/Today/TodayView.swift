@@ -45,6 +45,7 @@ struct TodayView: View {
                 if viewModel.isRefreshing {
                     ToolbarItem(placement: .topBarTrailing) {
                         ProgressView()
+                            .accessibilityLabel("Refreshing")
                     }
                 }
             }
@@ -176,7 +177,7 @@ struct TodayView: View {
             .id(person.id)
             .birthmateSuccessPulse(trigger: viewModel.featuredPerson?.id ?? "")
             .accessibilityLabel("Featured birthmate, \(person.displayName)")
-            .accessibilityHint("Opens birthmate details")
+            .accessibilityHint("Opens profile and biography")
         }
     }
 
@@ -203,6 +204,7 @@ struct TodayView: View {
                     ? "Featured death on this day, \(event.displayText)"
                     : "Featured event, \(event.displayText)"
             )
+            .accessibilityHint("Opens full history entry")
         }
     }
 
@@ -225,7 +227,12 @@ struct TodayView: View {
                 .tint(BirthmateTheme.accent)
                 .controlSize(.small)
                 .buttonBorderShape(.capsule)
+                .padding(.horizontal, BirthmateSpacing.xs)
+                .birthmateMinTouchTarget()
+                .accessibilityLabel("\(actionTitle), \(title)")
+                .accessibilityHint(BirthmateAccessibility.shuffleHint(sectionName: title))
         }
+        .accessibilityElement(children: .contain)
     }
 
     private var exploreSection: some View {
@@ -239,6 +246,8 @@ struct TodayView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("See all birthmates")
+        .accessibilityHint("Opens the Birthmates list")
     }
 
     private var exploreHistorySection: some View {
@@ -252,6 +261,8 @@ struct TodayView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Browse history")
+        .accessibilityHint("Opens the On This Day tab")
     }
 
     private var statsStorySection: some View {
@@ -297,6 +308,8 @@ struct TodayView: View {
             .padding(BirthmateTheme.screenPadding)
         }
         .redacted(reason: .placeholder)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Loading today's highlights")
     }
 
     private func reload(forceRefresh: Bool = false) async {
@@ -336,7 +349,9 @@ struct FeaturedPersonCard: View {
                     Text(item.displayName)
                         .font(.title3.bold())
                         .foregroundStyle(.primary)
-                        .lineLimit(2)
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
 
                     if let year = item.birthYear {
                         Text("Born \(String(year))")

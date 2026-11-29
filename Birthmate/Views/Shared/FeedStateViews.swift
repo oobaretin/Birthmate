@@ -152,6 +152,7 @@ struct FeaturedPortraitView: View {
                 ProgressView()
                     .tint(BirthmateTheme.accent)
                     .frame(maxWidth: .infinity, minHeight: minBandHeight, maxHeight: minBandHeight)
+                    .accessibilityLabel("Loading photo")
             case .loaded:
                 if let image {
                     Image(uiImage: image)
@@ -159,18 +160,21 @@ struct FeaturedPortraitView: View {
                         .aspectRatio(image.size, contentMode: .fit)
                         .frame(maxWidth: .infinity)
                         .frame(maxHeight: maxBandHeight, alignment: .top)
-                        .accessibilityLabel("Photo")
+                        .accessibilityLabel("Photo from Wikipedia")
                 }
             case .unavailable:
                 VStack(spacing: 8) {
                     Image(systemName: "person.fill")
                         .font(.system(size: 44))
                         .foregroundStyle(BirthmateTheme.accent.opacity(0.45))
+                        .accessibilityHidden(true)
                     Text("No photo on Wikipedia")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, minHeight: minBandHeight, maxHeight: minBandHeight)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("No photo available on Wikipedia")
             }
         }
         .frame(maxWidth: .infinity)
@@ -366,6 +370,9 @@ struct FeedErrorView: View {
             }
             .buttonStyle(.borderedProminent)
             .tint(BirthmateTheme.accent)
+            .controlSize(.large)
+            .birthmateMinTouchTarget()
+            .accessibilityHint("Retries loading content from the network")
         }
     }
 }

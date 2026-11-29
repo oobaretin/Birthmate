@@ -59,6 +59,7 @@ struct BirthdayBanner: View {
             }
         }
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isBirthdayToday ? .isSummaryElement : [])
     }
 }
 

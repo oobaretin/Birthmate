@@ -295,6 +295,11 @@ struct PersonDetailView: View {
                         }
                         .tint(BirthmateTheme.accent)
                         .sensoryFeedback(.success, trigger: profileStore.isFavorite(item))
+                        .accessibilityLabel(
+                            profileStore.isFavorite(item)
+                                ? "Remove \(item.displayName) from favorites"
+                                : "Add \(item.displayName) to favorites"
+                        )
 
                         if BirthmateSecrets.isLiveCommunityEnabled {
                             Button {

@@ -127,6 +127,8 @@ struct ShareBirthmateCardLink: View {
 
     var body: some View {
         shareControl
+            .accessibilityLabel("Share \(item.displayName) birthmate card")
+            .accessibilityHint("Opens the share sheet with a branded image")
             .task(id: loadKey) {
                 portrait = await WikiPersonImageService.shared.image(
                     primaryURL: item.primaryPage?.thumbnail?.source,
