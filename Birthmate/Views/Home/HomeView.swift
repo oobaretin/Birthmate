@@ -279,7 +279,7 @@ struct PersonDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 12) {
                 PersonHeroImageView(
                     urlString: detailHeroImageURL,
                     wikiTitle: item.primaryPage?.title,
@@ -292,12 +292,6 @@ struct PersonDetailView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(item.displayName)
                         .font(.title.bold())
-                        .birthmateMatchedHero(
-                            id: TodayHeroMatchID.personName(item.id),
-                            in: heroNamespace,
-                            isSource: false,
-                            reduceMotion: heroReduceMotion
-                        )
 
                     HStack(spacing: 8) {
                         if let year = item.birthYear {

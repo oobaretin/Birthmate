@@ -8,7 +8,8 @@ Tracks the interaction polish pass. See [DESIGN_PATTERNS.md](DESIGN_PATTERNS.md)
 
 | Flow | Approach |
 |------|----------|
-| Today hero → person detail | **`matchedGeometryEffect`** in a shared namespace (iOS 17) |
+| Today hero → person detail | Standard push (photo/name morph disabled — layout overlap on iOS 17) |
+| Today featured event → detail | **`matchedGeometryEffect`** on card + year (iOS 17) |
 | Same, when iOS 18+ only build slice | Optional `navigationTransition(.zoom)` behind `if #available(iOS 18, *)` |
 | Onboarding / symbols | `contentTransition(.symbolEffect)` (step 3) |
 | Sheets (reminder, welcome) | Keep system sheet; no hero morph |

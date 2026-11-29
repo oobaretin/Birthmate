@@ -57,7 +57,7 @@ struct TodayView: View {
                 PersonDetailView(
                     item: route.item,
                     dateLabel: formattedDate,
-                    heroNamespace: todayHeroNamespace,
+                    heroNamespace: nil,
                     heroReduceMotion: reduceMotion
                 )
             }
@@ -185,7 +185,7 @@ struct TodayView: View {
             } label: {
                 FeaturedPersonCard(
                     item: person,
-                    heroNamespace: todayHeroNamespace,
+                    heroNamespace: nil,
                     heroReduceMotion: reduceMotion
                 )
             }
@@ -406,12 +406,6 @@ struct FeaturedPersonCard: View {
                         .lineLimit(3)
                         .minimumScaleFactor(0.85)
                         .fixedSize(horizontal: false, vertical: true)
-                        .birthmateMatchedHero(
-                            id: TodayHeroMatchID.personName(item.id),
-                            in: heroNamespace,
-                            isSource: true,
-                            reduceMotion: heroReduceMotion
-                        )
 
                     if let year = item.birthYear {
                         Text("Born \(String(year))")
