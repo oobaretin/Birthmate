@@ -24,3 +24,6 @@ Package.resolved
 
 # Cursor / local debug
 .cursor/
+
+# Never commit filled secrets — keep placeholders in Birthmate/Resources/Info.plist or use an untracked copy.
+Birthmate/Resources/Info.plist.secrets

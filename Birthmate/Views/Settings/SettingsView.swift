@@ -68,6 +68,14 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Link(destination: URL(string: "https://oobaretin.github.io/Birthmate/")!) {
+                        Label("Privacy Policy", systemImage: "hand.raised.fill")
+                    }
+                } header: {
+                    Text("Legal")
+                }
+
+                Section {
                     WikiAttributionFooter()
                         .frame(maxWidth: .infinity)
                 }

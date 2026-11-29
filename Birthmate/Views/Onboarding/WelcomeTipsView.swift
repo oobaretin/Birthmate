@@ -55,7 +55,7 @@ struct WelcomeTipsView: View {
                             .birthmateStagedStep(WelcomeTipsReveal.historyTip, activeStep: revealStep)
                         }
 
-                        Text("Birthday Circle preview lives on Today. Change your date anytime in Settings.")
+                        Text("Change your date anytime in Settings.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)

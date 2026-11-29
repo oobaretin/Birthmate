@@ -19,8 +19,8 @@ cd /Users/osagieobaretin/Birthmate
 
 This will:
 - Create a project named `birthmate-app` (or reuse it if it exists)
-- Apply `supabase/migrations/20260729000000_birthday_circle.sql`
-- Write `SUPABASE_URL` and `SUPABASE_ANON_KEY` into `Birthmate/Resources/Info.plist`
+- Apply migrations (both `20260729000000_birthday_circle.sql` and `20260729120000_social_foundation.sql` via `supabase db push`)
+- Write `SUPABASE_URL` and `SUPABASE_ANON_KEY` into `Birthmate/Resources/Info.plist` (local only; do not commit real keys — see `Birthmate/Resources/Info.plist.example`)
 
 3. **Rebuild the app** in Xcode and open the **Circle** tab.
 

@@ -1,7 +1,9 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @EnvironmentObject private var birthdateStore: BirthdateStore
     @State private var selectedTab: AppTab = .today
+    @State private var showWelcomeTips = WelcomeTipsStore.shouldShow
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -22,6 +24,13 @@ struct MainTabView: View {
                 .tag(AppTab.settings)
         }
         .tint(BirthmateTheme.accent)
+        .sheet(isPresented: $showWelcomeTips) {
+            WelcomeTipsView {
+                WelcomeTipsStore.markSeen()
+                showWelcomeTips = false
+            }
+            .environmentObject(birthdateStore)
+        }
         .onAppear {
             AppLaunchStore.recordLaunchIfNeeded()
             #if DEBUG
