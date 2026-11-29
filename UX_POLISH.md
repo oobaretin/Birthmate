@@ -22,7 +22,7 @@ Tracks the interaction polish pass. See [DESIGN_PATTERNS.md](DESIGN_PATTERNS.md)
 | 2 | Success feedback (favorite, shuffle, share) | ✅ Done |
 | 3 | Symbol transitions | ✅ Done |
 | 4 | Onboarding staged reveal | ✅ Done |
-| 5 | Hero → detail transition | Pending |
+| 5 | Hero → detail transition | ✅ Done |
 | 6 | Birthmates header disclosure | Pending |
 | 7 | Docs + **fresh App Store screenshots** (02–06, incl. 04) | Pending |
 
@@ -39,6 +39,7 @@ view.birthmateSymbolBounce(value: id)
 view.birthmateSymbolShuffleCue(value: shuffleCue)
 view.birthmateStagedStep(stepIndex, activeStep: revealStep)
 BirthmateStagedReveal.run(totalSteps:…, reduceMotion:…, step: $revealStep, task: $revealTask)
+view.birthmateMatchedHero(id: TodayHeroMatchID.personPhoto(item.id), in: namespace, isSource: true, reduceMotion: reduceMotion)
 ```
 
 Respect **Reduce Motion** — use `BirthmateMotion.spring(_:reduceMotion:)` or view modifiers above.

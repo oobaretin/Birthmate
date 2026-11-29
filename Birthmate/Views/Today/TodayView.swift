@@ -1,8 +1,10 @@
 import SwiftUI
 
 struct TodayView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject var birthdateStore: BirthdateStore
     @EnvironmentObject var notificationManager: NotificationManager
+    @Namespace private var todayHeroNamespace
     @Binding var selectedTab: AppTab
     @AppStorage(NotificationPromptStore.seenStorageKey) private var hasSeenNotificationPrompt = false
     @StateObject private var viewModel = TodayViewModel()
@@ -52,13 +54,20 @@ struct TodayView: View {
                 }
             }
             .navigationDestination(for: TodayPersonRoute.self) { route in
-                PersonDetailView(item: route.item, dateLabel: formattedDate)
+                PersonDetailView(
+                    item: route.item,
+                    dateLabel: formattedDate,
+                    heroNamespace: todayHeroNamespace,
+                    heroReduceMotion: reduceMotion
+                )
             }
             .navigationDestination(for: TodayEventRoute.self) { route in
                 EventDetailView(
                     item: route.item,
                     dateLabel: formattedDate,
-                    isDeath: viewModel.isDeath(route.item)
+                    isDeath: viewModel.isDeath(route.item),
+                    heroNamespace: todayHeroNamespace,
+                    heroReduceMotion: reduceMotion
                 )
             }
         }
@@ -174,7 +183,11 @@ struct TodayView: View {
             Button {
                 navigationPath.append(TodayPersonRoute(item: person))
             } label: {
-                FeaturedPersonCard(item: person)
+                FeaturedPersonCard(
+                    item: person,
+                    heroNamespace: todayHeroNamespace,
+                    heroReduceMotion: reduceMotion
+                )
             }
             .buttonStyle(.plain)
             .id(person.id)
@@ -198,7 +211,12 @@ struct TodayView: View {
             Button {
                 navigationPath.append(TodayEventRoute(item: event))
             } label: {
-                FeaturedEventCard(item: event, isDeath: viewModel.isDeath(event))
+                FeaturedEventCard(
+                    item: event,
+                    isDeath: viewModel.isDeath(event),
+                    heroNamespace: todayHeroNamespace,
+                    heroReduceMotion: reduceMotion
+                )
             }
             .buttonStyle(.plain)
             .id(event.id)
@@ -350,6 +368,8 @@ struct TodayView: View {
 
 struct FeaturedPersonCard: View {
     let item: OnThisDayItem
+    var heroNamespace: Namespace.ID?
+    var heroReduceMotion: Bool = false
 
     private var snippet: String {
         if let extract = item.primaryPage?.extract, !extract.isEmpty {
@@ -362,7 +382,11 @@ struct FeaturedPersonCard: View {
         VStack(alignment: .leading, spacing: 0) {
             FeaturedPortraitView(
                 urlString: item.primaryPage?.thumbnail?.source,
-                wikiTitle: item.primaryPage?.title
+                wikiTitle: item.primaryPage?.title,
+                heroNamespace: heroNamespace,
+                heroMatchPhotoID: TodayHeroMatchID.personPhoto(item.id),
+                heroIsSource: true,
+                heroReduceMotion: heroReduceMotion
             )
             .clipShape(
                 UnevenRoundedRectangle(
@@ -382,6 +406,12 @@ struct FeaturedPersonCard: View {
                         .lineLimit(3)
                         .minimumScaleFactor(0.85)
                         .fixedSize(horizontal: false, vertical: true)
+                        .birthmateMatchedHero(
+                            id: TodayHeroMatchID.personName(item.id),
+                            in: heroNamespace,
+                            isSource: true,
+                            reduceMotion: heroReduceMotion
+                        )
 
                     if let year = item.birthYear {
                         Text("Born \(String(year))")
@@ -414,6 +444,8 @@ struct FeaturedPersonCard: View {
 struct FeaturedEventCard: View {
     let item: OnThisDayItem
     var isDeath: Bool = false
+    var heroNamespace: Namespace.ID?
+    var heroReduceMotion: Bool = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -425,6 +457,12 @@ struct FeaturedEventCard: View {
                     Text(String(year))
                         .font(.title3.bold().monospacedDigit())
                         .foregroundStyle(isDeath ? .secondary : BirthmateTheme.accent)
+                        .birthmateMatchedHero(
+                            id: TodayHeroMatchID.eventYear(item.id),
+                            in: heroNamespace,
+                            isSource: true,
+                            reduceMotion: heroReduceMotion
+                        )
                 }
             }
             .frame(width: 56, alignment: .leading)
@@ -446,6 +484,12 @@ struct FeaturedEventCard: View {
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .background(BirthmateTheme.heroCardBackground())
+        .birthmateMatchedHero(
+            id: TodayHeroMatchID.eventCard(item.id),
+            in: heroNamespace,
+            isSource: true,
+            reduceMotion: heroReduceMotion
+        )
     }
 }
 

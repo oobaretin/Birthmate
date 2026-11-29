@@ -188,6 +188,8 @@ struct EventDetailView: View {
     let item: OnThisDayItem
     let dateLabel: String
     var isDeath: Bool = false
+    var heroNamespace: Namespace.ID?
+    var heroReduceMotion: Bool = false
 
     var body: some View {
         ScrollView {
@@ -207,6 +209,12 @@ struct EventDetailView: View {
                     Text(String(year))
                         .font(.title2.bold().monospacedDigit())
                         .foregroundStyle(isDeath ? .secondary : BirthmateTheme.accent)
+                        .birthmateMatchedHero(
+                            id: TodayHeroMatchID.eventYear(item.id),
+                            in: heroNamespace,
+                            isSource: false,
+                            reduceMotion: heroReduceMotion
+                        )
                 }
 
                 Text(item.displayText)
@@ -234,6 +242,12 @@ struct EventDetailView: View {
                 }
             }
             .padding()
+            .birthmateMatchedHero(
+                id: TodayHeroMatchID.eventCard(item.id),
+                in: heroNamespace,
+                isSource: false,
+                reduceMotion: heroReduceMotion
+            )
         }
         .background(Color(.systemGroupedBackground))
         .navigationBarTitleDisplayMode(.inline)

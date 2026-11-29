@@ -236,6 +236,8 @@ struct PersonRow: View {
 struct PersonDetailView: View {
     let item: OnThisDayItem
     let dateLabel: String
+    var heroNamespace: Namespace.ID?
+    var heroReduceMotion: Bool = false
     @EnvironmentObject var profileStore: ProfileStore
     @EnvironmentObject var authStore: AuthStore
     @EnvironmentObject var birthdateStore: BirthdateStore
@@ -251,17 +253,34 @@ struct PersonDetailView: View {
         return WikiFormatting.plainText(from: item.text)
     }
 
+    private var detailHeroImageURL: String? {
+        if heroNamespace != nil {
+            return item.primaryPage?.thumbnail?.source
+        }
+        return item.primaryPage?.originalImage?.source ?? item.primaryPage?.thumbnail?.source
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 PersonHeroImageView(
-                    urlString: item.primaryPage?.originalImage?.source ?? item.primaryPage?.thumbnail?.source,
-                    wikiTitle: item.primaryPage?.title
+                    urlString: detailHeroImageURL,
+                    wikiTitle: item.primaryPage?.title,
+                    heroNamespace: heroNamespace,
+                    heroMatchPhotoID: heroNamespace.map { _ in TodayHeroMatchID.personPhoto(item.id) },
+                    heroIsSource: false,
+                    heroReduceMotion: heroReduceMotion
                 )
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text(item.displayName)
                         .font(.title.bold())
+                        .birthmateMatchedHero(
+                            id: TodayHeroMatchID.personName(item.id),
+                            in: heroNamespace,
+                            isSource: false,
+                            reduceMotion: heroReduceMotion
+                        )
 
                     HStack(spacing: 8) {
                         if let year = item.birthYear {

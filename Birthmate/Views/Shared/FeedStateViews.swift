@@ -131,6 +131,10 @@ struct FeaturedPortraitView: View {
     /// Caps very tall portraits; wide landscape shots size naturally from width.
     var maxBandHeight: CGFloat = 340
     var minBandHeight: CGFloat = 120
+    var heroNamespace: Namespace.ID?
+    var heroMatchPhotoID: TodayHeroMatchID?
+    var heroIsSource: Bool = true
+    var heroReduceMotion: Bool = false
 
     private enum LoadState: Equatable {
         case loading
@@ -179,6 +183,12 @@ struct FeaturedPortraitView: View {
         }
         .frame(maxWidth: .infinity)
         .background(Color(.secondarySystemGroupedBackground))
+        .birthmateMatchedHero(
+            id: heroMatchPhotoID ?? TodayHeroMatchID.personPhoto(""),
+            in: heroMatchPhotoID == nil ? nil : heroNamespace,
+            isSource: heroIsSource,
+            reduceMotion: heroReduceMotion
+        )
         .task(id: loadKey) {
             await loadImage()
         }
@@ -204,6 +214,10 @@ struct FeaturedPortraitView: View {
 struct PersonHeroImageView: View {
     let urlString: String?
     var wikiTitle: String?
+    var heroNamespace: Namespace.ID?
+    var heroMatchPhotoID: TodayHeroMatchID?
+    var heroIsSource: Bool = false
+    var heroReduceMotion: Bool = false
 
     @State private var previewImage: UIImage?
     @State private var fullScreenImage: UIImage?
@@ -239,6 +253,12 @@ struct PersonHeroImageView: View {
                 heroPlaceholder
             }
         }
+        .birthmateMatchedHero(
+            id: heroMatchPhotoID ?? TodayHeroMatchID.personPhoto(""),
+            in: heroMatchPhotoID == nil ? nil : heroNamespace,
+            isSource: heroIsSource,
+            reduceMotion: heroReduceMotion
+        )
         .task(id: loadKey) {
             await loadPreview()
         }
