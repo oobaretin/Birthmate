@@ -6,6 +6,7 @@ struct HomeView: View {
     @StateObject private var viewModel = HomeBirthsViewModel()
     @State private var searchText = ""
     @State private var randomPerson: OnThisDayItem?
+    @AppStorage("birthmate_birthmates_details_expanded") private var isBirthmatesDetailsExpanded = false
 
     private var formattedDate: String {
         guard let month = birthdateStore.month, let day = birthdateStore.day else { return "" }
@@ -28,6 +29,12 @@ struct HomeView: View {
             return "\(viewModel.totalCount) birthmates on your day"
         }
         return "\(visibleCount) of \(viewModel.totalCount) on your day"
+    }
+
+    private var birthmatesDetailsLabel: String {
+        guard viewModel.totalCount > 0 else { return "List details" }
+        let historical = viewModel.totalCount - viewModel.livingCount
+        return "\(viewModel.totalCount.formatted()) on \(formattedDate) · \(viewModel.livingCount.formatted()) living, \(historical.formatted()) historical"
     }
 
     var body: some View {
@@ -125,41 +132,51 @@ struct HomeView: View {
                     BirthdayBanner(month: month, day: day)
                 }
 
-                if viewModel.totalCount > 0 {
-                    Text("**\(viewModel.totalCount.formatted())** birthmates on **\(formattedDate)** — **\(viewModel.livingCount.formatted())** living, **\((viewModel.totalCount - viewModel.livingCount).formatted())** historical.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Picker("Filter", selection: $viewModel.filter) {
-                    ForEach(BirthFilter.allCases) { option in
-                        Text(option.rawValue).tag(option)
+                BirthmatesHeaderDisclosure(isExpanded: $isBirthmatesDetailsExpanded) {
+                    Picker("Filter", selection: $viewModel.filter) {
+                        ForEach(BirthFilter.allCases) { option in
+                            Text(option.rawValue).tag(option)
+                        }
                     }
-                }
-                .pickerStyle(.segmented)
+                    .pickerStyle(.segmented)
+                    .accessibilityHint("Filters the birthmates list")
+                } details: {
+                    VStack(alignment: .leading, spacing: 12) {
+                        if viewModel.totalCount > 0 {
+                            Text("**\(viewModel.totalCount.formatted())** birthmates on **\(formattedDate)** — **\(viewModel.livingCount.formatted())** living, **\((viewModel.totalCount - viewModel.livingCount).formatted())** historical.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
 
-                if viewModel.filter == .favorites {
-                    Text("\(profileStore.favoriteWikiTitles.count) saved on this device")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                        if viewModel.filter == .favorites {
+                            Text("\(profileStore.favoriteWikiTitles.count) saved on this device")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
 
-                Button {
-                    randomPerson = viewModel.allItems.randomElement()
+                        Button {
+                            randomPerson = viewModel.allItems.randomElement()
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "dice.fill")
+                                    .birthmateSymbolBounce(value: randomPerson?.id ?? "")
+                                Text("Random Birthmate")
+                            }
+                            .font(.subheadline.weight(.medium))
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(BirthmateTheme.accent)
+
+                        LastUpdatedLabel(date: viewModel.lastUpdated)
+                    }
                 } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "dice.fill")
-                            .birthmateSymbolBounce(value: randomPerson?.id ?? "")
-                        Text("Random Birthmate")
-                    }
-                    .font(.subheadline.weight(.medium))
-                    .frame(maxWidth: .infinity)
+                    Text(birthmatesDetailsLabel)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
                 }
-                .buttonStyle(.bordered)
-                .tint(BirthmateTheme.accent)
-
-                LastUpdatedLabel(date: viewModel.lastUpdated)
             }
             .padding(.vertical, 4)
         }
