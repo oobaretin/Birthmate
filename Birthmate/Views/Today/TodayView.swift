@@ -166,7 +166,7 @@ struct TodayView: View {
                 systemImage: "person.crop.circle.fill",
                 actionTitle: "Another"
             ) {
-                viewModel.showAnotherFeaturedPerson()
+                shuffleFeaturedPerson()
             }
             Button {
                 navigationPath.append(TodayPersonRoute(item: person))
@@ -189,7 +189,7 @@ struct TodayView: View {
                 systemImage: "clock.fill",
                 actionTitle: "Another"
             ) {
-                viewModel.showAnotherFeaturedEvent()
+                shuffleFeaturedEvent()
             }
             Button {
                 navigationPath.append(TodayEventRoute(item: event))
@@ -310,6 +310,22 @@ struct TodayView: View {
         .redacted(reason: .placeholder)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Loading today's highlights")
+    }
+
+    private func shuffleFeaturedPerson() {
+        let previousID = viewModel.featuredPerson?.id
+        viewModel.showAnotherFeaturedPerson()
+        if viewModel.featuredPerson?.id == previousID {
+            BirthmateHaptics.success()
+        }
+    }
+
+    private func shuffleFeaturedEvent() {
+        let previousID = viewModel.featuredEvent?.id
+        viewModel.showAnotherFeaturedEvent()
+        if viewModel.featuredEvent?.id == previousID {
+            BirthmateHaptics.success()
+        }
     }
 
     private func reload(forceRefresh: Bool = false) async {

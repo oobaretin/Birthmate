@@ -223,6 +223,7 @@ struct EventDetailView: View {
                     Label("Share this event", systemImage: "square.and.arrow.up")
                         .font(.subheadline.weight(.medium))
                 }
+                .simultaneousGesture(TapGesture().onEnded { BirthmateHaptics.success() })
 
                 if let urlString = item.primaryPage?.contentUrls?.desktop?.page,
                    let url = URL(string: urlString) {

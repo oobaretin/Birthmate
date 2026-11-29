@@ -23,7 +23,7 @@ struct ActionFeedbackModifier: ViewModifier {
             .birthmateAnimation(BirthmateMotion.quickSpring, value: message)
             .onChange(of: message) { _, newValue in
                 guard newValue != nil else { return }
-                BirthmateHaptics.lightImpact()
+                BirthmateHaptics.success()
                 Task {
                     try? await Task.sleep(nanoseconds: 2_000_000_000)
                     await MainActor.run {

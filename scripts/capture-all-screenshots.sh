@@ -4,7 +4,7 @@ set -euo pipefail
 
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SIM_ID="${SIM_ID:-4625AE63-237E-42D5-BF3D-9BD554ACB589}"
+SIM_ID="${SIM_ID:-E8412BD4-50D3-4D27-9E4E-D423021C0F49}" # BNW Dev
 BUNDLE="com.birthmate.app"
 DERIVED="$ROOT/.derivedData"
 APP="$DERIVED/Build/Products/Debug-iphonesimulator/Birthmate.app"

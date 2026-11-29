@@ -19,7 +19,7 @@ Tracks the interaction polish pass. See [DESIGN_PATTERNS.md](DESIGN_PATTERNS.md)
 |------|--------|--------|
 | 0 | Design tokens (`BirthmateSpacing`, `BirthmateMotion`, `BirthmateFeedback`) | ✅ Done |
 | 1 | Doherty + a11y baseline | ✅ Done |
-| 2 | Success feedback (favorite, shuffle, share) | Pending |
+| 2 | Success feedback (favorite, shuffle, share) | ✅ Done |
 | 3 | Symbol transitions | Pending |
 | 4 | Onboarding staged reveal | Pending |
 | 5 | Hero → detail transition | Pending |

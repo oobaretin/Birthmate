@@ -31,7 +31,7 @@ private struct SuccessPulseModifier: ViewModifier {
                     .allowsHitTesting(false)
             }
             .onChange(of: trigger) { _, _ in
-                BirthmateHaptics.selection()
+                BirthmateHaptics.success()
                 guard !reduceMotion else { return }
                 withAnimation(BirthmateMotion.quickSpring) {
                     isPulsing = true

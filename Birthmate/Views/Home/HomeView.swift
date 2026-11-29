@@ -294,7 +294,6 @@ struct PersonDetailView: View {
                             .font(.subheadline.weight(.medium))
                         }
                         .tint(BirthmateTheme.accent)
-                        .sensoryFeedback(.success, trigger: profileStore.isFavorite(item))
                         .accessibilityLabel(
                             profileStore.isFavorite(item)
                                 ? "Remove \(item.displayName) from favorites"
