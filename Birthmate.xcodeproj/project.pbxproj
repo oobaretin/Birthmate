@@ -61,6 +61,7 @@
 		BM0700001DESIGN00005 /* BirthmateFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00006 /* BirthmateFeedback.swift */; };
 		BM0700001DESIGN00008 /* BirthmateAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00009 /* BirthmateAccessibility.swift */; };
 		BM0700001DESIGN00010 /* BirthmateSymbols.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00011 /* BirthmateSymbols.swift */; };
+		BM0700001DESIGN00012 /* BirthmateReveal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM0700001DESIGN00013 /* BirthmateReveal.swift */; };
 		DBF04EC1B9088C0186155F77 /* CommunityMember.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70146C39311A6A8BDEF3B473 /* CommunityMember.swift */; };
 		DC21BA159B7703C60D322F76 /* SupabaseCommunityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857D5093DED1ED012E57B72F /* SupabaseCommunityService.swift */; };
 		E05002C52BDD296F508494A9 /* SupabaseSocialService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C725094E3D7D0A0F770296F /* SupabaseSocialService.swift */; };
@@ -144,6 +145,7 @@
 		BM0700001DESIGN00006 /* BirthmateFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateFeedback.swift; sourceTree = "<group>"; };
 		BM0700001DESIGN00009 /* BirthmateAccessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateAccessibility.swift; sourceTree = "<group>"; };
 		BM0700001DESIGN00011 /* BirthmateSymbols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateSymbols.swift; sourceTree = "<group>"; };
+		BM0700001DESIGN00013 /* BirthmateReveal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthmateReveal.swift; sourceTree = "<group>"; };
 		95CCA94D2EFB2A33089F71B4 /* OnThisDayModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnThisDayModels.swift; sourceTree = "<group>"; };
 		97DFF34CE3D550DEFDDED617 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
 		988966F1AC78B38FEB559DEA /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
@@ -275,6 +277,7 @@
 			children = (
 				BM0700001DESIGN00009 /* BirthmateAccessibility.swift */,
 				BM0700001DESIGN00011 /* BirthmateSymbols.swift */,
+				BM0700001DESIGN00013 /* BirthmateReveal.swift */,
 				BM0700001DESIGN00006 /* BirthmateFeedback.swift */,
 				BM0700001DESIGN00004 /* BirthmateMotion.swift */,
 				BM0700001DESIGN00002 /* BirthmateSpacing.swift */,
@@ -557,6 +560,7 @@
 				BM0700001DESIGN00003 /* BirthmateMotion.swift in Sources */,
 				BM0700001DESIGN00008 /* BirthmateAccessibility.swift in Sources */,
 				BM0700001DESIGN00010 /* BirthmateSymbols.swift in Sources */,
+				BM0700001DESIGN00012 /* BirthmateReveal.swift in Sources */,
 				BM0700001DESIGN00001 /* BirthmateSpacing.swift in Sources */,
 				DBF04EC1B9088C0186155F77 /* CommunityMember.swift in Sources */,
 				14A77C7F858FB70ABF80FF14 /* CommunityService.swift in Sources */,

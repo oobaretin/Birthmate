@@ -1,8 +1,20 @@
 import SwiftUI
 
+private enum WelcomeTipsReveal {
+    static let header = 0
+    static let todayTip = 1
+    static let birthmatesTip = 2
+    static let historyTip = 3
+    static let footer = 4
+    static let totalSteps = 5
+}
+
 struct WelcomeTipsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject private var birthdateStore: BirthdateStore
     var onComplete: () -> Void
+    @State private var revealStep = 0
+    @State private var revealTask: Task<Void, Never>?
 
     private var birthdaySubtitle: String? {
         guard let month = birthdateStore.month, let day = birthdateStore.day else { return nil }
@@ -18,6 +30,7 @@ struct WelcomeTipsView: View {
                 ScrollView {
                     VStack(spacing: 24) {
                         header
+                            .birthmateStagedStep(WelcomeTipsReveal.header, activeStep: revealStep)
 
                         VStack(spacing: 12) {
                             tipCard(
@@ -25,16 +38,21 @@ struct WelcomeTipsView: View {
                                 title: "Today",
                                 message: "Your daily birthmate and history highlight — tap Another to shuffle."
                             )
+                            .birthmateStagedStep(WelcomeTipsReveal.todayTip, activeStep: revealStep)
+
                             tipCard(
                                 icon: "person.2.fill",
                                 title: "Birthmates",
                                 message: "Everyone born on your day. Favorite anyone you want to keep."
                             )
+                            .birthmateStagedStep(WelcomeTipsReveal.birthmatesTip, activeStep: revealStep)
+
                             tipCard(
                                 icon: "clock.fill",
                                 title: "On This Day",
                                 message: "Events, highlights, and notable moments from history on your date."
                             )
+                            .birthmateStagedStep(WelcomeTipsReveal.historyTip, activeStep: revealStep)
                         }
 
                         Text("Birthday Circle preview lives on Today. Change your date anytime in Settings.")
@@ -42,6 +60,7 @@ struct WelcomeTipsView: View {
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 8)
+                            .birthmateStagedStep(WelcomeTipsReveal.footer, activeStep: revealStep, dimPastSteps: false)
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, 8)
@@ -60,7 +79,19 @@ struct WelcomeTipsView: View {
                 .padding(.horizontal, 24)
                 .padding(.vertical, 16)
                 .background(.ultraThinMaterial)
+                .birthmateStagedStep(WelcomeTipsReveal.footer, activeStep: revealStep, dimPastSteps: false)
             }
+        }
+        .onAppear {
+            BirthmateStagedReveal.run(
+                totalSteps: WelcomeTipsReveal.totalSteps,
+                reduceMotion: reduceMotion,
+                step: $revealStep,
+                task: $revealTask
+            )
+        }
+        .onDisappear {
+            BirthmateStagedReveal.cancel(task: $revealTask)
         }
     }
 
