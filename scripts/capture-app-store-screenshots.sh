@@ -5,7 +5,8 @@ set -euo pipefail
 
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SIM_ID="${SIM_ID:-E8412BD4-50D3-4D27-9E4E-D423021C0F49}" # BNW Dev
+# BNW Dev — iPhone 16 (6.1"); 1179×2556 screenshots.
+SIM_ID="${SIM_ID:-E8412BD4-50D3-4D27-9E4E-D423021C0F49}"
 OUT="$ROOT/AppStoreScreenshots"
 mkdir -p "$OUT"
 

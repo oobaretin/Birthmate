@@ -4,7 +4,8 @@ set -euo pipefail
 
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SIM_ID="${SIM_ID:-E8412BD4-50D3-4D27-9E4E-D423021C0F49}" # BNW Dev
+# BNW Dev — iPhone 16 (6.1"), iOS 18; screenshots are 1179×2556 (App Store 6.1" display slot).
+SIM_ID="${SIM_ID:-E8412BD4-50D3-4D27-9E4E-D423021C0F49}"
 BUNDLE="com.birthmate.app"
 DERIVED="$ROOT/.derivedData"
 APP="$DERIVED/Build/Products/Debug-iphonesimulator/Birthmate.app"
@@ -74,6 +75,12 @@ seed_launch_count() {
   set_pref_int birthmate_launch_count 2 "$container"
 }
 
+seed_welcome_tips_seen() {
+  local container
+  container="$(prefs_plist)"
+  set_pref_bool birthmate_has_seen_welcome_tips true "$container"
+}
+
 launch_with_args() {
   terminate_app
   xcrun simctl launch "$SIM_ID" "$BUNDLE" "$@" >/dev/null
@@ -98,6 +105,14 @@ terminate_app
 seed_birthdate
 seed_notification_prompt_seen
 seed_launch_count
+
+echo "Capturing welcome tips sheet..."
+launch_with_args "-ScreenshotBirthdate=${MONTH}/${DAY}" "-ScreenshotTab=today" "-SkipNotificationPrompt"
+sleep 5
+shot "07-welcome"
+
+terminate_app
+seed_welcome_tips_seen
 
 capture_tab() {
   local slug="$1"

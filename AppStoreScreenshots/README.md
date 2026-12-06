@@ -1,6 +1,12 @@
 # App Store screenshots
 
-Capture on **BNW Dev** (`E8412BD4-50D3-4D27-9E4E-D423021C0F49`) or another 6.7" simulator (`SIM_ID=…` to override).
+All automated captures use **BNW Dev** only:
+
+- **Simulator:** BNW Dev (`E8412BD4-50D3-4D27-9E4E-D423021C0F49`)
+- **Device type:** iPhone 16 (6.1" class), iOS 18
+- **Output size:** **1179×2556** PNG (portrait)
+
+Boot **BNW Dev** in Simulator before running scripts. Override with `SIM_ID=…` only if you intentionally use a different simulator.
 
 ## Full automated set
 
@@ -15,14 +21,23 @@ Produces:
 | File | Screen |
 |------|--------|
 | `02-onboarding.png` | Date picker with live preview |
-| `03-today.png` | Today tab |
+| `03-today.png` | Today tab (after welcome dismissed in prefs) |
 | `04-birthmates.png` | Birthmates tab |
 | `05-history.png` | On This Day tab |
 | `06-settings.png` | Settings |
+| `07-welcome.png` | First-run welcome tips sheet |
 
 Optional env vars: `SCREENSHOT_MONTH`, `SCREENSHOT_DAY`, `SCREENSHOT_LOAD_WAIT` (default 35s), `SCREENSHOT_TODAY_LOAD_WAIT` (default 50s).
 
-**Last full capture:** 2026-11-29 on BNW Dev after UX polish steps 0–7.
+**Last full capture:** refresh with `./scripts/capture-all-screenshots.sh` after UI changes.
+
+## App Store Connect sizing
+
+Upload BNW Dev PNGs to the **6.1" Display** screenshot set. If Connect also requires **6.7"** (1290×2796), capture once on a 6.7" simulator you add later, or accept Connect’s device mapping for your primary set.
+
+Still missing for a full marketing story (manual or future script step):
+
+- Share card / person detail (`APP_STORE.md` story #4)
 
 ## Single capture
 
@@ -31,5 +46,3 @@ Optional env vars: `SCREENSHOT_MONTH`, `SCREENSHOT_DAY`, `SCREENSHOT_LOAD_WAIT` 
 ./scripts/verify-fresh-install.sh            # build + fresh install smoke test
 ./scripts/test-deep-link.sh 7 29              # open birthmate://day?month=7&day=29
 ```
-
-Apple requires 6.7" and other sizes for App Store Connect — export at required dimensions before submit.

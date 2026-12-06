@@ -57,7 +57,7 @@ Lead with identity, not chrome:
 4. **Action** — Share card preview
 5. **Trust** — Onboarding date picker with live preview
 
-Assets: `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/` (`02-onboarding` … `06-settings`). Default simulator: **BNW Dev**.
+Assets: `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/` (`02-onboarding` … `07-welcome`). **BNW Dev** only (`E8412BD4-…`, iPhone 16 → **1179×2556**, 6.1" Connect slot).
 
 ---
 
@@ -74,7 +74,7 @@ Add Circle to marketing only when live (Phase 3 in roadmap).
 ## Before submit checklist
 
 - [ ] Subtitle and description finalized in App Store Connect
-- [ ] Screenshots for required device sizes (6.7", etc.)
+- [ ] Screenshots on **BNW Dev** (6.1" / 1179×2556); add 6.7" set separately if Connect requires it
 - [ ] Privacy policy URL — **https://oobaretin.github.io/Birthmate/**
 - [ ] App preview video (optional, 15–20s: pick date → face → share)
 - [ ] `Info.plist` production Supabase keys configured locally (never commit secrets)
