@@ -1,16 +1,15 @@
 import AuthenticationServices
 import CryptoKit
 import Foundation
+import Security
 
 enum AppleSignInNonce {
     static func random(length: Int = 32) -> String {
         let charset = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._")
-        var result = ""
-        result.reserveCapacity(length)
-        for _ in 0..<length {
-            result.append(charset.randomElement()!)
-        }
-        return result
+        var bytes = [UInt8](repeating: 0, count: length)
+        let status = SecRandomCopyBytes(kSecRandomDefault, length, &bytes)
+        precondition(status == errSecSuccess, "SecRandomCopyBytes failed: \(status)")
+        return String(bytes.map { charset[Int($0) % charset.count] })
     }
 
     static func sha256(_ value: String) -> String {
