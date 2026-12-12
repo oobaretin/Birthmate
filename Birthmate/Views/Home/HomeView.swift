@@ -132,6 +132,13 @@ struct HomeView: View {
                     BirthdayBanner(month: month, day: day)
                 }
 
+                if viewModel.totalCount > 0 {
+                    Text("**\(viewModel.totalCount.formatted())** birthmates on **\(formattedDate)** — **\(viewModel.livingCount.formatted())** living, **\((viewModel.totalCount - viewModel.livingCount).formatted())** historical.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
                 BirthmatesHeaderDisclosure(isExpanded: $isBirthmatesDetailsExpanded) {
                     Picker("Filter", selection: $viewModel.filter) {
                         ForEach(BirthFilter.allCases) { option in
@@ -142,13 +149,6 @@ struct HomeView: View {
                     .accessibilityHint("Filters the birthmates list")
                 } details: {
                     VStack(alignment: .leading, spacing: 12) {
-                        if viewModel.totalCount > 0 {
-                            Text("**\(viewModel.totalCount.formatted())** birthmates on **\(formattedDate)** — **\(viewModel.livingCount.formatted())** living, **\((viewModel.totalCount - viewModel.livingCount).formatted())** historical.")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-
                         if viewModel.filter == .favorites {
                             Text("\(profileStore.favoriteWikiTitles.count) saved on this device")
                                 .font(.caption)

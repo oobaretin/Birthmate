@@ -21,15 +21,15 @@ Produces:
 | File | Screen |
 |------|--------|
 | `02-onboarding.png` | Date picker with live preview |
-| `03-today.png` | Today tab (after welcome dismissed in prefs) |
-| `04-birthmates.png` | Birthmates tab |
-| `05-history.png` | On This Day tab |
-| `06-settings.png` | Settings |
-| `07-welcome.png` | First-run welcome tips sheet |
+| `03-today.png` | Today tab (regenerate) |
+| `04-birthmates.png` | Birthmates tab (regenerate) |
+| `05-history.png` | On This Day tab (regenerate) |
+| `06-settings.png` | Settings (regenerate) |
+| `07-welcome.png` | Welcome tips sheet (optional regenerate) |
 
 Optional env vars: `SCREENSHOT_MONTH`, `SCREENSHOT_DAY`, `SCREENSHOT_LOAD_WAIT` (default 35s), `SCREENSHOT_TODAY_LOAD_WAIT` (default 50s).
 
-**Last full capture:** refresh with `./scripts/capture-all-screenshots.sh` after UI changes.
+**Last full capture:** refresh with `./scripts/capture-all-screenshots.sh` after UI changes (e.g. Bento Grid on main tabs). Retake **02–06** for listing quality; **07-welcome** can stay until copy changes.
 
 ## App Store Connect sizing
 

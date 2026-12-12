@@ -40,7 +40,6 @@ enum BirthmateTheme {
     static func cardBackground() -> some View {
         RoundedRectangle(cornerRadius: radiusCard, style: .continuous)
             .fill(Color(.secondarySystemGroupedBackground))
-            .shadow(color: .black.opacity(0.06), radius: 8, y: 2)
     }
 
     static func heroCardBackground() -> some View {
@@ -48,9 +47,8 @@ enum BirthmateTheme {
             .fill(Color(.secondarySystemGroupedBackground))
             .overlay(
                 RoundedRectangle(cornerRadius: radiusHero, style: .continuous)
-                    .strokeBorder(accent.opacity(0.12), lineWidth: 1)
+                    .strokeBorder(Color.primary.opacity(0.06), lineWidth: 1)
             )
-            .shadow(color: accent.opacity(0.08), radius: 12, y: 4)
     }
 }
 

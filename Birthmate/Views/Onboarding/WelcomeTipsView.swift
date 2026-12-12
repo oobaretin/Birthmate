@@ -34,7 +34,7 @@ struct WelcomeTipsView: View {
 
                         VStack(spacing: 12) {
                             tipCard(
-                                icon: "sparkles",
+                                icon: "sun.max.fill",
                                 title: "Today",
                                 message: "Your daily birthmate and history highlight — tap Another to shuffle."
                             )

@@ -105,7 +105,7 @@ struct TodayView: View {
 
     private var scrollContent: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: BirthmateSpacing.lg) {
                 if let month = birthdateStore.month, let day = birthdateStore.day {
                     BirthdayBanner(month: month, day: day)
                 }
@@ -128,7 +128,7 @@ struct TodayView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 4)
             }
-            .padding()
+            .padding(BirthmateTheme.screenPadding)
         }
         .refreshable { await reload(forceRefresh: true) }
     }
@@ -230,6 +230,48 @@ struct TodayView: View {
         }
     }
 
+    private var statsStorySection: some View {
+        Group {
+            if viewModel.birthCount > 0 {
+                Text("You share **\(formattedDate)** with **\(viewModel.birthCount.formatted())** birthmates and **\(viewModel.eventCount.formatted())** historical moments.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    private var exploreSection: some View {
+        Button {
+            selectedTab = .people
+        } label: {
+            ExploreRow(
+                title: "See all birthmates",
+                subtitle: "\(viewModel.birthCount.formatted()) people share \(formattedDate)",
+                systemImage: "person.2.fill"
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("See all birthmates")
+        .accessibilityHint("Opens the Birthmates list")
+    }
+
+    private var exploreHistorySection: some View {
+        Button {
+            selectedTab = .history
+        } label: {
+            ExploreRow(
+                title: "Browse history",
+                subtitle: "\(viewModel.eventCount.formatted()) moments on \(formattedDate)",
+                systemImage: "clock.fill"
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Browse history")
+        .accessibilityHint("Opens the On This Day tab")
+    }
+
     private func featuredSectionHeader(
         title: String,
         systemImage: String,
@@ -263,50 +305,6 @@ struct TodayView: View {
                 .accessibilityHint(BirthmateAccessibility.shuffleHint(sectionName: title))
         }
         .accessibilityElement(children: .contain)
-    }
-
-    private var exploreSection: some View {
-        Button {
-            selectedTab = .people
-        } label: {
-            ExploreRow(
-                title: "See all birthmates",
-                subtitle: "\(viewModel.birthCount.formatted()) people share \(formattedDate)",
-                systemImage: "person.2.fill"
-            )
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("See all birthmates")
-        .accessibilityHint("Opens the Birthmates list")
-    }
-
-    private var exploreHistorySection: some View {
-        Button {
-            selectedTab = .history
-        } label: {
-            ExploreRow(
-                title: "Browse history",
-                subtitle: "\(viewModel.eventCount.formatted()) moments on \(formattedDate)",
-                systemImage: "clock.fill"
-            )
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Browse history")
-        .accessibilityHint("Opens the On This Day tab")
-    }
-
-    private var statsStorySection: some View {
-        Group {
-            if viewModel.birthCount > 0 {
-                Text("You share **\(formattedDate)** with **\(viewModel.birthCount.formatted())** birthmates and **\(viewModel.eventCount.formatted())** historical moments.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(BirthmateTheme.cardPadding)
-                    .background(BirthmateTheme.heroCardBackground())
-            }
-        }
     }
 
     private var loadingView: some View {
@@ -514,9 +512,12 @@ struct ExploreRow: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
-        .padding(16)
+        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-        .background(BirthmateTheme.heroCardBackground())
+        .background(
+            RoundedRectangle(cornerRadius: BirthmateTheme.radiusCard, style: .continuous)
+                .fill(Color(.secondarySystemGroupedBackground))
+        )
     }
 }
 

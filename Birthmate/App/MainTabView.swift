@@ -8,7 +8,7 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             TodayView(selectedTab: $selectedTab)
-                .tabItem { Label("Today", systemImage: "sparkles") }
+                .tabItem { Label("Today", systemImage: "sun.max.fill") }
                 .tag(AppTab.today)
 
             HomeView()

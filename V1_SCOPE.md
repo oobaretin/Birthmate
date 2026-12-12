@@ -6,7 +6,8 @@ Use this to decide what to finish **before** vs **after** Apple Developer Progra
 **Product roadmap:** [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md)  
 **Tests:** 11/11 passing (`WikiFormattingTests`)  
 **Supabase:** configured in local `Info.plist` (do not commit keys)  
-**Status:** Paused until Apple Developer Program enrollment
+**Status:** Paused until Apple Developer Program enrollment  
+**UI:** Minimalism — content-first layout on main tabs (Phase 3 — pre–enrollment)
 
 ---
 

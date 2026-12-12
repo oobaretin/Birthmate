@@ -99,7 +99,7 @@ struct OnThisDayView: View {
                 }
 
                 if viewModel.totalCount > 0 {
-                    Text("**\(viewModel.totalCount.formatted())** moments on **\(formattedDate)** — **\(viewModel.highlightCount.formatted())** highlights and **\(viewModel.allEvents.count.formatted())** events.")
+                    Text("**\(viewModel.totalCount.formatted())** moments on **\(formattedDate)** — **\(viewModel.highlightCount.formatted())** highlights, **\(viewModel.allEvents.count.formatted())** events.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
