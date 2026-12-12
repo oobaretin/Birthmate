@@ -97,6 +97,7 @@ final class AuthStore: ObservableObject {
     }
 
     func handleInviteURL(_ url: URL) {
+        guard BirthmateSecrets.appleSignInEnabled else { return }
         guard url.scheme == "birthmate",
               url.host == "friend",
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false),

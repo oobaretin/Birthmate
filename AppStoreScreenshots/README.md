@@ -29,7 +29,7 @@ Produces:
 
 Optional env vars: `SCREENSHOT_MONTH`, `SCREENSHOT_DAY`, `SCREENSHOT_LOAD_WAIT` (default 35s), `SCREENSHOT_TODAY_LOAD_WAIT` (default 50s).
 
-**Last full capture:** refresh with `./scripts/capture-all-screenshots.sh` after UI changes (e.g. Bento Grid on main tabs). Retake **02–06** for listing quality; **07-welcome** can stay until copy changes.
+**Last full capture:** refresh with `./scripts/capture-all-screenshots.sh` after UI changes. Retake **02–06** for listing quality when ready; **07-welcome** optional.
 
 ## App Store Connect sizing
 

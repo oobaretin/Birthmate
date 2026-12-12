@@ -83,6 +83,20 @@ Add Circle to marketing only when live (Phase 3 in roadmap).
 
 ---
 
+## App Review notes (paste into Connect)
+
+```text
+Birthmate v1.0 requires no login. User sets birth month and day only; birth year is not collected.
+
+Core: Today (daily highlights), Birthmates, On This Day, favorites, share cards. Data from Wikipedia/Wikidata.
+
+Sign in with Apple and Birthday Circle are disabled (appleSignInEnabled = false). Social UI is not on the tab bar.
+
+Test: Launch → pick date → Today → Birthmates → On This Day → Settings (privacy link) → optional reminders.
+```
+
+---
+
 ## Support & contact
 
 Use GitHub Issues URL or support email in App Store Connect — match [docs/PRIVACY.md](docs/PRIVACY.md).
