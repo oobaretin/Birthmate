@@ -1,3 +1,6 @@
+// Phase 3 (Birthday Circle): excluded from the Birthmate target until `birthdayCircleEnabled` ships.
+// Re-add `CommunityView.swift` to the Birthmate target in Xcode when enabling the feature.
+
 import SwiftUI
 
 struct CommunityView: View {

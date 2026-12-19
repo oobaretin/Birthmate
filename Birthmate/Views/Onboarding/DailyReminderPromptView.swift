@@ -35,7 +35,7 @@ struct DailyReminderPromptView: View {
                 Text("Daily highlight?")
                     .font(.title2.bold())
 
-                Text("Get a gentle reminder each day to explore birthmates and history for \(dateLabel).")
+                Text("Tomorrow you could meet someone new on \(dateLabel). A gentle daily nudge helps you keep exploring birthmates and history.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

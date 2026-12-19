@@ -2,11 +2,9 @@ import SwiftUI
 
 private enum WelcomeTipsReveal {
     static let header = 0
-    static let todayTip = 1
-    static let birthmatesTip = 2
-    static let historyTip = 3
-    static let footer = 4
-    static let totalSteps = 5
+    static let hero = 1
+    static let footer = 2
+    static let totalSteps = 3
 }
 
 struct WelcomeTipsView: View {
@@ -18,7 +16,7 @@ struct WelcomeTipsView: View {
 
     private var birthdaySubtitle: String? {
         guard let month = birthdateStore.month, let day = birthdateStore.day else { return nil }
-        return "Your day is \(DateFormatting.birthdate(month: month, day: day))"
+        return DateFormatting.birthdate(month: month, day: day)
     }
 
     var body: some View {
@@ -28,32 +26,12 @@ struct WelcomeTipsView: View {
 
             VStack(spacing: 0) {
                 ScrollView {
-                    VStack(spacing: 24) {
+                    VStack(spacing: 28) {
                         header
                             .birthmateStagedStep(WelcomeTipsReveal.header, activeStep: revealStep)
 
-                        VStack(spacing: 12) {
-                            tipCard(
-                                icon: "sun.max.fill",
-                                title: "Today",
-                                message: "Your daily birthmate and history highlight — tap Another to shuffle."
-                            )
-                            .birthmateStagedStep(WelcomeTipsReveal.todayTip, activeStep: revealStep)
-
-                            tipCard(
-                                icon: "person.2.fill",
-                                title: "Birthmates",
-                                message: "Everyone born on your day. Favorite anyone you want to keep."
-                            )
-                            .birthmateStagedStep(WelcomeTipsReveal.birthmatesTip, activeStep: revealStep)
-
-                            tipCard(
-                                icon: "clock.fill",
-                                title: "On This Day",
-                                message: "Events, highlights, and notable moments from history on your date."
-                            )
-                            .birthmateStagedStep(WelcomeTipsReveal.historyTip, activeStep: revealStep)
-                        }
+                        hero
+                            .birthmateStagedStep(WelcomeTipsReveal.hero, activeStep: revealStep)
 
                         Text("Change your date anytime in Settings.")
                             .font(.footnote)
@@ -99,48 +77,42 @@ struct WelcomeTipsView: View {
         VStack(spacing: 14) {
             AppLogoView(size: 96, cornerRadius: 21)
 
-            Text("Welcome to Birthmate")
+            Text("You're all set")
                 .font(.title2.bold())
                 .multilineTextAlignment(.center)
 
             if let birthdaySubtitle {
                 Text(birthdaySubtitle)
-                    .font(.subheadline.weight(.medium))
+                    .font(.title3.weight(.semibold))
                     .foregroundStyle(BirthmateTheme.accent)
             }
-
-            Text("Three places to explore your birthday.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
         }
         .padding(.top, 8)
     }
 
-    private func tipCard(icon: String, title: String, message: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: icon)
-                .font(.title3)
-                .foregroundStyle(BirthmateTheme.accent)
-                .birthmateSymbolReplace()
-                .frame(width: 36, height: 36)
-                .background(BirthmateTheme.accent.opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                Text(message)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Image(systemName: "sun.max.fill")
+                    .font(.title2)
+                    .foregroundStyle(BirthmateTheme.accent)
+                Text("Start on Today")
+                    .font(.title3.bold())
             }
 
-            Spacer(minLength: 0)
+            Text("Each morning you get one featured birthmate and one history moment on your date. Tap **Another** to shuffle.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Birthmates — full list and favorites", systemImage: "person.2.fill")
+                Label("On This Day — browse every moment", systemImage: "clock.fill")
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
         }
-        .padding(14)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

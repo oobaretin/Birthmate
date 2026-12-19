@@ -2,8 +2,8 @@ import SwiftUI
 
 private enum OnboardingReveal {
     static let hook = 0
-    static let picker = 1
-    static let preview = 2
+    static let preview = 1
+    static let picker = 2
     static let action = 3
     static let totalSteps = 4
 }
@@ -61,62 +61,61 @@ struct OnboardingView: View {
                 }
                 .birthmateStagedStep(OnboardingReveal.hook, activeStep: revealStep)
 
+                OnboardingPreviewCard(
+                    dateLabel: selectedDateLabel,
+                    sampleName: previewModel.sampleName,
+                    sampleThumbURL: previewModel.sampleThumbURL,
+                    sampleWikiTitle: previewModel.sampleWikiTitle,
+                    birthCount: previewModel.birthCount,
+                    sampleEvent: previewModel.sampleEvent,
+                    isLoading: previewModel.isLoading
+                )
+                .padding(.horizontal, 20)
+                .birthmateStagedStep(OnboardingReveal.preview, activeStep: revealStep)
+
                 VStack(spacing: 12) {
-                    Group {
-                        Text(selectedDateLabel)
-                            .font(.title2.weight(.bold))
-                            .foregroundStyle(BirthmateTheme.accent)
-                            .animation(.easeInOut(duration: 0.2), value: selectedDateLabel)
+                    Text(selectedDateLabel)
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(BirthmateTheme.accent)
+                        .animation(.easeInOut(duration: 0.2), value: selectedDateLabel)
 
-                        HStack(spacing: 0) {
-                            datePickerColumn(title: "Month") {
-                                Picker("Month", selection: $selectedMonth) {
-                                    ForEach(1...12, id: \.self) { month in
-                                        Text(months[month - 1]).tag(month)
-                                    }
+                    HStack(spacing: 0) {
+                        datePickerColumn(title: "Month") {
+                            Picker("Month", selection: $selectedMonth) {
+                                ForEach(1...12, id: \.self) { month in
+                                    Text(months[month - 1]).tag(month)
                                 }
-                                .pickerStyle(.wheel)
                             }
+                            .pickerStyle(.wheel)
+                        }
 
-                            Divider()
-                                .padding(.vertical, 12)
+                        Divider()
+                            .padding(.vertical, 12)
 
-                            datePickerColumn(title: "Day") {
-                                Picker("Day", selection: $selectedDay) {
-                                    ForEach(1...daysInMonth, id: \.self) { day in
-                                        Text("\(day)").tag(day)
-                                    }
+                        datePickerColumn(title: "Day") {
+                            Picker("Day", selection: $selectedDay) {
+                                ForEach(1...daysInMonth, id: \.self) { day in
+                                    Text("\(day)").tag(day)
                                 }
-                                .pickerStyle(.wheel)
                             }
-                        }
-                        .frame(height: 148)
-                        .onChange(of: selectedMonth) { _, _ in
-                            if selectedDay > daysInMonth { selectedDay = daysInMonth }
-                            previewModel.load(month: selectedMonth, day: selectedDay)
-                        }
-                        .onChange(of: selectedDay) { _, _ in
-                            previewModel.load(month: selectedMonth, day: selectedDay)
+                            .pickerStyle(.wheel)
                         }
                     }
-                    .birthmateStagedStep(OnboardingReveal.picker, activeStep: revealStep)
-
-                    OnboardingPreviewCard(
-                        dateLabel: selectedDateLabel,
-                        sampleName: previewModel.sampleName,
-                        sampleThumbURL: previewModel.sampleThumbURL,
-                        sampleWikiTitle: previewModel.sampleWikiTitle,
-                        birthCount: previewModel.birthCount,
-                        sampleEvent: previewModel.sampleEvent,
-                        isLoading: previewModel.isLoading
-                    )
-                    .birthmateStagedStep(OnboardingReveal.preview, activeStep: revealStep, dimPastSteps: false)
+                    .frame(height: 148)
+                    .onChange(of: selectedMonth) { _, _ in
+                        if selectedDay > daysInMonth { selectedDay = daysInMonth }
+                        previewModel.load(month: selectedMonth, day: selectedDay)
+                    }
+                    .onChange(of: selectedDay) { _, _ in
+                        previewModel.load(month: selectedMonth, day: selectedDay)
+                    }
                 }
                 .padding(.vertical, 12)
                 .padding(.horizontal, 8)
                 .background(Color(.secondarySystemGroupedBackground))
                 .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .padding(.horizontal, 24)
+                .birthmateStagedStep(OnboardingReveal.picker, activeStep: revealStep)
 
                 Spacer(minLength: 8)
 

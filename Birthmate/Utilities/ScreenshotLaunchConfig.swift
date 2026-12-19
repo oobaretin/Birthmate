@@ -17,9 +17,24 @@ enum ScreenshotLaunchConfig {
             return .history
         case "settings":
             return .settings
+        case "share":
+            return .today
         default:
             return nil
         }
+    }
+
+    /// Opens Today then pushes the featured birthmate (share screenshot).
+    static var openFeaturedPersonDetail: Bool {
+        CommandLine.arguments.contains("-ScreenshotOpenPersonDetail")
+            || selectedTabFromArgument == "share"
+    }
+
+    private static var selectedTabFromArgument: String? {
+        guard let arg = CommandLine.arguments.first(where: { $0.hasPrefix("-ScreenshotTab=") }) else {
+            return nil
+        }
+        return String(arg.dropFirst("-ScreenshotTab=".count)).lowercased()
     }
 
     static var skipNotificationPrompt: Bool {

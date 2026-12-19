@@ -133,6 +133,11 @@ capture_tab "04-birthmates" "birthmates"
 capture_tab "05-history" "history"
 capture_tab "06-settings" "settings"
 
+echo "Capturing share / person detail..."
+launch_with_args "-ScreenshotBirthdate=${MONTH}/${DAY}" "-ScreenshotTab=share" "-SkipNotificationPrompt" -ScreenshotRequireFeaturedPhoto -ScreenshotOpenPersonDetail
+sleep "$TODAY_LOAD_WAIT"
+shot "08-share"
+
 echo ""
 echo "Done. Screenshots in $OUT"
 ls -1 "$OUT"/*.png

@@ -54,6 +54,6 @@ enum BirthmateTheme {
 
 extension BirthmateSecrets {
     static var isLiveCommunityEnabled: Bool {
-        appleSignInEnabled && isCommunityConfigured
+        birthdayCircleEnabled && appleSignInEnabled && isCommunityConfigured
     }
 }

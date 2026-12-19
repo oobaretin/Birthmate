@@ -26,6 +26,7 @@ Produces:
 | `05-history.png` | On This Day tab (regenerate) |
 | `06-settings.png` | Settings (regenerate) |
 | `07-welcome.png` | Welcome tips sheet (optional regenerate) |
+| `08-share.png` | Person detail with share affordance |
 
 Optional env vars: `SCREENSHOT_MONTH`, `SCREENSHOT_DAY`, `SCREENSHOT_LOAD_WAIT` (default 35s), `SCREENSHOT_TODAY_LOAD_WAIT` (default 50s).
 
@@ -35,9 +36,7 @@ Optional env vars: `SCREENSHOT_MONTH`, `SCREENSHOT_DAY`, `SCREENSHOT_LOAD_WAIT` 
 
 Upload BNW Dev PNGs to the **6.1" Display** screenshot set. If Connect also requires **6.7"** (1290×2796), capture once on a 6.7" simulator you add later, or accept Connect’s device mapping for your primary set.
 
-Still missing for a full marketing story (manual or future script step):
-
-- Share card / person detail (`APP_STORE.md` story #4)
+Designed headlines: [HEADLINE_FRAMES.md](HEADLINE_FRAMES.md). App preview script: [APP_PREVIEW.md](APP_PREVIEW.md).
 
 ## Single capture
 

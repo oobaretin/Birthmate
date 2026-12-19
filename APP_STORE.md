@@ -57,7 +57,7 @@ Lead with identity, not chrome:
 4. **Action** — Share card preview
 5. **Trust** — Onboarding date picker with live preview
 
-Assets: `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/` (`02-onboarding` … `07-welcome`). **BNW Dev** only (`E8412BD4-…`, iPhone 16 → **1179×2556**, 6.1" Connect slot).
+Assets: `./scripts/capture-all-screenshots.sh` → `AppStoreScreenshots/` (`02-onboarding` … `08-share`). Headlines: `AppStoreScreenshots/HEADLINE_FRAMES.md`. **BNW Dev** only (`E8412BD4-…`, iPhone 16 → **1179×2556**, 6.1" Connect slot).
 
 ---
 

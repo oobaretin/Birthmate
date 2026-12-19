@@ -571,7 +571,6 @@
 				BM0700001DESIGN00001 /* BirthmateSpacing.swift in Sources */,
 				DBF04EC1B9088C0186155F77 /* CommunityMember.swift in Sources */,
 				14A77C7F858FB70ABF80FF14 /* CommunityService.swift in Sources */,
-				4EDB07749C4A45EF1934909E /* CommunityView.swift in Sources */,
 				04A489B7CE87CB5780F220F3 /* CommunityViewModel.swift in Sources */,
 				654154FD84496FD17FB4B2A4 /* DateFormatting.swift in Sources */,
 				BM0700001UTIL00001 /* BirthmateDeepLink.swift in Sources */,

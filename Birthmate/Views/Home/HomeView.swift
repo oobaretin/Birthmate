@@ -98,6 +98,7 @@ struct HomeView: View {
                                 .font(.headline)
                             Text(birthmatesSubtitle)
                                 .font(.caption)
+                                .monospacedDigit()
                                 .foregroundStyle(.secondary)
                         }
                         if viewModel.isLoadingMore {
@@ -260,8 +261,6 @@ struct PersonDetailView: View {
     @EnvironmentObject var birthdateStore: BirthdateStore
     @State private var loadedExtract: String?
     @State private var actionMessage: String?
-    @StateObject private var socialActions = CommunityViewModel()
-
     private var bodyText: String {
         if let loadedExtract { return loadedExtract }
         if let extract = item.primaryPage?.extract, !extract.isEmpty {
@@ -325,7 +324,7 @@ struct PersonDetailView: View {
 
                     HStack(spacing: 12) {
                         Button {
-                            Task { await toggleFavorite() }
+                            toggleFavorite()
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: profileStore.isFavorite(item) ? "heart.fill" : "heart")
@@ -372,17 +371,17 @@ struct PersonDetailView: View {
         }
     }
 
-    private func toggleFavorite() async {
-        guard let month = birthdateStore.month, let day = birthdateStore.day else { return }
+    private func toggleFavorite() {
         let wasFavorite = profileStore.isFavorite(item)
-        await socialActions.toggleFavorite(item, profile: profileStore, authStore: authStore)
+        profileStore.toggleFavorite(item)
         actionMessage = wasFavorite ? "Removed from favorites" : "Added to favorites"
-        _ = month
-        _ = day
     }
 
     private func setFamousTwin() async {
-        guard let month = birthdateStore.month, let day = birthdateStore.day else { return }
+        guard BirthmateSecrets.isLiveCommunityEnabled,
+              let month = birthdateStore.month,
+              let day = birthdateStore.day else { return }
+        let socialActions = CommunityViewModel()
         await socialActions.setFamousTwin(item, month: month, day: day, profile: profileStore, authStore: authStore)
         actionMessage = "\(item.displayName) is your famous twin"
     }

@@ -5,6 +5,9 @@ enum BirthmateSecrets {
     /// Free Personal Teams cannot create provisioning profiles with that capability.
     static let appleSignInEnabled = false
 
+    /// Birthday Circle UI and demo community browsing (v1 ships with this off).
+    static let birthdayCircleEnabled = false
+
     static var supabaseURL: URL? {
         string(for: "SUPABASE_URL").flatMap(URL.init(string:))
     }

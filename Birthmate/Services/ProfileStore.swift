@@ -41,7 +41,7 @@ final class ProfileStore: ObservableObject {
     }
 
     var canBrowseCommunity: Bool {
-        discoverOthers
+        BirthmateSecrets.birthdayCircleEnabled && discoverOthers
     }
 
     var requiresSignIn: Bool {
@@ -57,11 +57,11 @@ final class ProfileStore: ObservableObject {
         clientID = defaults.string(forKey: clientIDKey) ?? UUID().uuidString.lowercased()
         displayName = defaults.string(forKey: displayNameKey) ?? ""
         isDiscoverable = defaults.bool(forKey: discoverableKey)
-        if let saved = defaults.object(forKey: discoverOthersKey) as? Bool {
+        if BirthmateSecrets.birthdayCircleEnabled,
+           let saved = defaults.object(forKey: discoverOthersKey) as? Bool {
             discoverOthers = saved
         } else {
-            // Demo mode: show Circle preview by default so new users aren't stuck on an empty tab.
-            discoverOthers = !BirthmateSecrets.appleSignInEnabled
+            discoverOthers = false
         }
         famousTwinName = defaults.string(forKey: famousTwinNameKey)
         famousTwinWikiTitle = defaults.string(forKey: famousTwinWikiTitleKey)

@@ -12,6 +12,9 @@ struct TodayView: View {
     @State private var navigationPath = NavigationPath()
     @State private var personShuffleCue = 0
     @State private var eventShuffleCue = 0
+    #if DEBUG
+    @State private var screenshotPersonDetailPushed = false
+    #endif
 
     private var formattedDate: String {
         guard let month = birthdateStore.month, let day = birthdateStore.day else { return "" }
@@ -86,9 +89,24 @@ struct TodayView: View {
                 .presentationDragIndicator(.visible)
             }
         }
-        .onChange(of: viewModel.featuredPerson?.id) { _, _ in evaluateNotificationPrompt() }
+        .onChange(of: viewModel.featuredPerson?.id) { _, _ in
+            evaluateNotificationPrompt()
+            #if DEBUG
+            pushScreenshotPersonDetailIfNeeded()
+            #endif
+        }
         .onChange(of: viewModel.featuredEvent?.id) { _, _ in evaluateNotificationPrompt() }
     }
+
+    #if DEBUG
+    private func pushScreenshotPersonDetailIfNeeded() {
+        guard !screenshotPersonDetailPushed,
+              ScreenshotLaunchConfig.openFeaturedPersonDetail,
+              let person = viewModel.featuredPerson else { return }
+        screenshotPersonDetailPushed = true
+        navigationPath.append(TodayPersonRoute(item: person))
+    }
+    #endif
 
     private func evaluateNotificationPrompt() {
         #if DEBUG
@@ -235,6 +253,7 @@ struct TodayView: View {
             if viewModel.birthCount > 0 {
                 Text("You share **\(formattedDate)** with **\(viewModel.birthCount.formatted())** birthmates and **\(viewModel.eventCount.formatted())** historical moments.")
                     .font(.subheadline)
+                    .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -503,6 +522,7 @@ struct ExploreRow: View {
                     .foregroundStyle(.primary)
                 Text(subtitle)
                     .font(.caption)
+                    .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
 
