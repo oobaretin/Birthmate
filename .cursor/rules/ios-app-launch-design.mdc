@@ -1,0 +1,45 @@
+---
+description: Launch polish — visual style, anti-slop, onboarding, paywall, App Store screenshots (Birthmate)
+globs: Birthmate/**/*.swift,AppStoreScreenshots/**,APP_STORE.md,UX_POLISH.md,DESIGN_PATTERNS.md
+alwaysApply: false
+---
+
+# iOS app launch design (Birthmate)
+
+Turns a working app into one that looks designed, onboards well, and sells in the App Store.
+
+**Birthmate style (locked):** Monochrome minimal — one coral accent (`BirthmateTheme.accent`), system surfaces, heroes are faces/dates/counts, not decoration.
+
+## Which reference to read
+
+| Job | File |
+|-----|------|
+| Pick or change visual style | `.cursor/rules/ios-app-launch-design/styles.md` |
+| Generic / “AI slop” polish | `.cursor/rules/ios-app-launch-design/not-vibecoded.md` |
+| Onboarding, paywall, trial, sign-in | `.cursor/rules/ios-app-launch-design/onboarding-paywall.md` |
+| App Store screenshots / listing | `.cursor/rules/ios-app-launch-design/appstore-screenshots.md` |
+
+Read **only** the files that match the task. Inspect real screens/screenshots first; name specific problems per screen.
+
+## Core principles
+
+- One idea per screen — one hero, one primary CTA.
+- One palette; every color has a job (accent only where eyes should go).
+- Cut decoration; headlines specific, not generic.
+- Tokens once: spacing, radii, type, SF Symbols one weight.
+- Show outcome, not feature lists.
+- Native iOS: HIG, Dynamic Type, Reduce Motion, WCAG AA, 44pt targets.
+
+## Guardrails
+
+- No fake testimonials, reviews, counters, or scarcity.
+- Paywalls: price, period, trial, first charge date, Restore, close — verify current App Review subscription rules.
+- No sign-in before value unless required; optional where possible.
+- No invented stats; mark unverified claims.
+- Family/trust apps (Birthmate): skip guilt and fake-effort tactics.
+
+## How to work
+
+1. Short plan before building; one screen or flow per step; stay buildable.
+2. Advise: fixes ordered by impact per screen.
+3. Build: minimal SwiftUI diff scoped to one step.
